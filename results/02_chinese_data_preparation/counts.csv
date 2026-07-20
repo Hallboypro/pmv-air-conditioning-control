@@ -1,0 +1,10 @@
+stage,count
+raw_rows,41977
+complete_pmv_inputs_and_tsv,34415
+explicit_ac_or_fr_hvac_context,34397
+dataset_pmv_in_minus3_to_3,33085
+unknown_context,0
+retained_person_level,33085
+context_heating,10709
+context_free,13433
+context_cooling,8943

@@ -1,0 +1,5 @@
+context,model,weighted_f1
+cooling,gradient_boosting_train_test,0.6176
+cooling,gradient_boosting_full_fit,0.6245
+heating,gradient_boosting_train_test,0.6092
+heating,gradient_boosting_full_fit,0.6270

@@ -1,0 +1,13 @@
+context,mode,model,full_sample_count,positive_count,evaluation_sample_count,selected_count,coverage,precision,recall,f1
+cooling,comfort,gradient_boosting_train_test,8943,4524,2236,1368,0.6118,0.5782,0.6994,0.6331
+cooling,comfort,gradient_boosting_full_fit,8943,4524,8943,5314,0.5942,0.6107,0.7173,0.6597
+cooling,balance,gradient_boosting_train_test,8943,7455,2236,2081,0.9307,0.8770,0.9791,0.9252
+cooling,balance,gradient_boosting_full_fit,8943,7455,8943,8366,0.9355,0.8727,0.9793,0.9230
+cooling,energy,gradient_boosting_train_test,8943,320,2236,5,0.0022,1.0000,0.0625,0.1176
+cooling,energy,gradient_boosting_full_fit,8943,320,8943,17,0.0019,0.8824,0.0469,0.0890
+heating,comfort,gradient_boosting_train_test,10709,5714,2678,1638,0.6117,0.6227,0.7138,0.6651
+heating,comfort,gradient_boosting_full_fit,10709,5714,10709,6842,0.6389,0.6348,0.7601,0.6918
+heating,balance,gradient_boosting_train_test,10709,9158,2678,2656,0.9918,0.8584,0.9956,0.9220
+heating,balance,gradient_boosting_full_fit,10709,9158,10709,10580,0.9880,0.8618,0.9956,0.9239
+heating,energy,gradient_boosting_train_test,10709,303,2678,0,0.0000,0.0000,0.0000,0.0000
+heating,energy,gradient_boosting_full_fit,10709,303,10709,3,0.0003,1.0000,0.0099,0.0196

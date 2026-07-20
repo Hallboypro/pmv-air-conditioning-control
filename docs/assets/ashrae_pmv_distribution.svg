@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Arial Unicode MS', sans-serif; fill: #1b2a2a; }
+  .title { font-size: 22px; font-weight: 700; }
+  .axis { stroke: #405150; stroke-width: 1; }
+  .grid { stroke: #d9e2df; stroke-width: 1; }
+  .label { font-size: 13px; fill: #526361; }
+  .tick { font-size: 12px; fill: #526361; }
+  .note { font-size: 12px; fill: #6a7775; }
+</style>
+
+<rect width="100%" height="100%" fill="#fbfdfc"/>
+<text class="title" x="78" y="36">原始数据集 PMV 分布</text>
+<line class="grid" x1="78" y1="64.0" x2="928" y2="64.0"/>
+<text class="tick" x="68" y="68.0" text-anchor="end">3510</text>
+<line class="grid" x1="78" y1="148.0" x2="928" y2="148.0"/>
+<text class="tick" x="68" y="152.0" text-anchor="end">2808</text>
+<line class="grid" x1="78" y1="232.0" x2="928" y2="232.0"/>
+<text class="tick" x="68" y="236.0" text-anchor="end">2106</text>
+<line class="grid" x1="78" y1="316.0" x2="928" y2="316.0"/>
+<text class="tick" x="68" y="320.0" text-anchor="end">1404</text>
+<line class="grid" x1="78" y1="400.0" x2="928" y2="400.0"/>
+<text class="tick" x="68" y="404.0" text-anchor="end">702</text>
+<line class="grid" x1="78" y1="484.0" x2="928" y2="484.0"/>
+<text class="tick" x="68" y="488.0" text-anchor="end">0</text>
+<rect x="78.00" y="444.63" width="11.17" height="39.37" fill="#2c7fb8" opacity="0.88"/>
+<rect x="90.14" y="479.09" width="11.17" height="4.91" fill="#2c7fb8" opacity="0.88"/>
+<rect x="102.29" y="478.02" width="11.17" height="5.98" fill="#2c7fb8" opacity="0.88"/>
+<rect x="114.43" y="478.02" width="11.17" height="5.98" fill="#2c7fb8" opacity="0.88"/>
+<rect x="126.57" y="477.18" width="11.17" height="6.82" fill="#2c7fb8" opacity="0.88"/>
+<rect x="138.71" y="476.82" width="11.17" height="7.18" fill="#2c7fb8" opacity="0.88"/>
+<rect x="150.86" y="480.29" width="11.17" height="3.71" fill="#2c7fb8" opacity="0.88"/>
+<rect x="163.00" y="475.03" width="11.17" height="8.97" fill="#2c7fb8" opacity="0.88"/>
+<rect x="175.14" y="472.15" width="11.17" height="11.85" fill="#2c7fb8" opacity="0.88"/>
+<rect x="187.29" y="472.87" width="11.17" height="11.13" fill="#2c7fb8" opacity="0.88"/>
+<rect x="199.43" y="469.64" width="11.17" height="14.36" fill="#2c7fb8" opacity="0.88"/>
+<rect x="211.57" y="467.13" width="11.17" height="16.87" fill="#2c7fb8" opacity="0.88"/>
+<rect x="223.71" y="463.78" width="11.17" height="20.22" fill="#2c7fb8" opacity="0.88"/>
+<rect x="235.86" y="472.15" width="11.17" height="11.85" fill="#2c7fb8" opacity="0.88"/>
+<rect x="248.00" y="456.84" width="11.17" height="27.16" fill="#2c7fb8" opacity="0.88"/>
+<rect x="260.14" y="452.65" width="11.17" height="31.35" fill="#2c7fb8" opacity="0.88"/>
+<rect x="272.29" y="445.59" width="11.17" height="38.41" fill="#2c7fb8" opacity="0.88"/>
+<rect x="284.43" y="435.78" width="11.17" height="48.22" fill="#2c7fb8" opacity="0.88"/>
+<rect x="296.57" y="427.16" width="11.17" height="56.84" fill="#2c7fb8" opacity="0.88"/>
+<rect x="308.71" y="413.40" width="11.17" height="70.60" fill="#2c7fb8" opacity="0.88"/>
+<rect x="320.86" y="451.93" width="11.17" height="32.07" fill="#2c7fb8" opacity="0.88"/>
+<rect x="333.00" y="394.85" width="11.17" height="89.15" fill="#2c7fb8" opacity="0.88"/>
+<rect x="345.14" y="379.78" width="11.17" height="104.22" fill="#2c7fb8" opacity="0.88"/>
+<rect x="357.29" y="368.77" width="11.17" height="115.23" fill="#2c7fb8" opacity="0.88"/>
+<rect x="369.43" y="333.83" width="11.17" height="150.17" fill="#2c7fb8" opacity="0.88"/>
+<rect x="381.57" y="324.85" width="11.17" height="159.15" fill="#2c7fb8" opacity="0.88"/>
+<rect x="393.71" y="274.24" width="11.17" height="209.76" fill="#2c7fb8" opacity="0.88"/>
+<rect x="405.86" y="419.74" width="11.17" height="64.26" fill="#2c7fb8" opacity="0.88"/>
+<rect x="418.00" y="217.64" width="11.17" height="266.36" fill="#2c7fb8" opacity="0.88"/>
+<rect x="430.14" y="199.69" width="11.17" height="284.31" fill="#2c7fb8" opacity="0.88"/>
+<rect x="442.29" y="166.91" width="11.17" height="317.09" fill="#2c7fb8" opacity="0.88"/>
+<rect x="454.43" y="133.88" width="11.17" height="350.12" fill="#2c7fb8" opacity="0.88"/>
+<rect x="466.57" y="124.55" width="11.17" height="359.45" fill="#2c7fb8" opacity="0.88"/>
+<rect x="478.71" y="80.39" width="11.17" height="403.61" fill="#2c7fb8" opacity="0.88"/>
+<rect x="490.86" y="411.49" width="11.17" height="72.51" fill="#2c7fb8" opacity="0.88"/>
+<rect x="503.00" y="64.00" width="11.17" height="420.00" fill="#2c7fb8" opacity="0.88"/>
+<rect x="515.14" y="68.91" width="11.17" height="415.09" fill="#2c7fb8" opacity="0.88"/>
+<rect x="527.29" y="89.01" width="11.17" height="394.99" fill="#2c7fb8" opacity="0.88"/>
+<rect x="539.43" y="121.08" width="11.17" height="362.92" fill="#2c7fb8" opacity="0.88"/>
+<rect x="551.57" y="150.39" width="11.17" height="333.61" fill="#2c7fb8" opacity="0.88"/>
+<rect x="563.71" y="159.85" width="11.17" height="324.15" fill="#2c7fb8" opacity="0.88"/>
+<rect x="575.86" y="445.59" width="11.17" height="38.41" fill="#2c7fb8" opacity="0.88"/>
+<rect x="588.00" y="195.03" width="11.17" height="288.97" fill="#2c7fb8" opacity="0.88"/>
+<rect x="600.14" y="218.72" width="11.17" height="265.28" fill="#2c7fb8" opacity="0.88"/>
+<rect x="612.29" y="248.27" width="11.17" height="235.73" fill="#2c7fb8" opacity="0.88"/>
+<rect x="624.43" y="288.36" width="11.17" height="195.64" fill="#2c7fb8" opacity="0.88"/>
+<rect x="636.57" y="323.54" width="11.17" height="160.46" fill="#2c7fb8" opacity="0.88"/>
+<rect x="648.71" y="339.69" width="11.17" height="144.31" fill="#2c7fb8" opacity="0.88"/>
+<rect x="660.86" y="458.99" width="11.17" height="25.01" fill="#2c7fb8" opacity="0.88"/>
+<rect x="673.00" y="363.38" width="11.17" height="120.62" fill="#2c7fb8" opacity="0.88"/>
+<rect x="685.14" y="375.35" width="11.17" height="108.65" fill="#2c7fb8" opacity="0.88"/>
+<rect x="697.29" y="390.31" width="11.17" height="93.69" fill="#2c7fb8" opacity="0.88"/>
+<rect x="709.43" y="397.25" width="11.17" height="86.75" fill="#2c7fb8" opacity="0.88"/>
+<rect x="721.57" y="412.92" width="11.17" height="71.08" fill="#2c7fb8" opacity="0.88"/>
+<rect x="733.71" y="426.80" width="11.17" height="57.20" fill="#2c7fb8" opacity="0.88"/>
+<rect x="745.86" y="463.78" width="11.17" height="20.22" fill="#2c7fb8" opacity="0.88"/>
+<rect x="758.00" y="432.19" width="11.17" height="51.81" fill="#2c7fb8" opacity="0.88"/>
+<rect x="770.14" y="437.81" width="11.17" height="46.19" fill="#2c7fb8" opacity="0.88"/>
+<rect x="782.29" y="450.62" width="11.17" height="33.38" fill="#2c7fb8" opacity="0.88"/>
+<rect x="794.43" y="456.96" width="11.17" height="27.04" fill="#2c7fb8" opacity="0.88"/>
+<rect x="806.57" y="458.87" width="11.17" height="25.13" fill="#2c7fb8" opacity="0.88"/>
+<rect x="818.71" y="462.10" width="11.17" height="21.90" fill="#2c7fb8" opacity="0.88"/>
+<rect x="830.86" y="470.72" width="11.17" height="13.28" fill="#2c7fb8" opacity="0.88"/>
+<rect x="843.00" y="465.09" width="11.17" height="18.91" fill="#2c7fb8" opacity="0.88"/>
+<rect x="855.14" y="463.06" width="11.17" height="20.94" fill="#2c7fb8" opacity="0.88"/>
+<rect x="867.29" y="469.52" width="11.17" height="14.48" fill="#2c7fb8" opacity="0.88"/>
+<rect x="879.43" y="466.89" width="11.17" height="17.11" fill="#2c7fb8" opacity="0.88"/>
+<rect x="891.57" y="468.92" width="11.17" height="15.08" fill="#2c7fb8" opacity="0.88"/>
+<rect x="903.71" y="471.91" width="11.17" height="12.09" fill="#2c7fb8" opacity="0.88"/>
+<rect x="915.86" y="398.09" width="11.17" height="85.91" fill="#2c7fb8" opacity="0.88"/>
+<line x1="503.0" y1="64" x2="503.0" y2="484" stroke="#222" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="note" x="508.0" y="80.0" fill="#222">0</text>
+<line x1="522.4" y1="64" x2="522.4" y2="484" stroke="#d95f0e" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="note" x="527.4" y="80.0" fill="#d95f0e">均值 0.14</text>
+<line x1="517.2" y1="64" x2="517.2" y2="484" stroke="#238b45" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="note" x="522.2" y="80.0" fill="#238b45">中位数 0.10</text>
+<line class="axis" x1="78.0" y1="484" x2="78.0" y2="489"/>
+<text class="tick" x="78.0" y="508" text-anchor="middle">-3.0</text>
+<line class="axis" x1="219.7" y1="484" x2="219.7" y2="489"/>
+<text class="tick" x="219.7" y="508" text-anchor="middle">-2.0</text>
+<line class="axis" x1="361.3" y1="484" x2="361.3" y2="489"/>
+<text class="tick" x="361.3" y="508" text-anchor="middle">-1.0</text>
+<line class="axis" x1="503.0" y1="484" x2="503.0" y2="489"/>
+<text class="tick" x="503.0" y="508" text-anchor="middle">0.0</text>
+<line class="axis" x1="644.7" y1="484" x2="644.7" y2="489"/>
+<text class="tick" x="644.7" y="508" text-anchor="middle">1.0</text>
+<line class="axis" x1="786.3" y1="484" x2="786.3" y2="489"/>
+<text class="tick" x="786.3" y="508" text-anchor="middle">2.0</text>
+<line class="axis" x1="928.0" y1="484" x2="928.0" y2="489"/>
+<text class="tick" x="928.0" y="508" text-anchor="middle">3.0</text>
+<line class="axis" x1="78" y1="484" x2="928" y2="484"/>
+<line class="axis" x1="78" y1="64" x2="78" y2="484"/>
+<text class="label" x="503.0" y="536" text-anchor="middle">PMV</text>
+<text class="label" transform="translate(24 274.0) rotate(-90)" text-anchor="middle">样本数</text>
+</svg>

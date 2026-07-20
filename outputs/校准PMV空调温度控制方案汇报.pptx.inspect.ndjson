@@ -1,0 +1,328 @@
+{"kind":"deck","id":"pr/83pm8l","name":"Deck"}
+{"kind":"layout","layoutId":"da59f772-b87e-4519-9e00-4d64153f2af3","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"d335884a-4cc6-4628-b691-037fe0a66a55","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/v6qrl8","slide":1,"title":"空调温度如何","textShapes":14}
+{"kind":"shape","id":"sh/raxs7u5w","slide":1,"bbox":[0,0,24,720]}
+{"kind":"shape","id":"sh/cb6tgzmh","slide":1,"bbox":[70,80,86,8]}
+{"kind":"textbox","id":"sh/dcfa94n2","slide":1,"text":"空调温度如何\n既舒适又可控","textPreview":"空调温度如何 | 既舒适又可控","textChars":13,"textLines":2,"bbox":[70,130,700,155]}
+{"kind":"textbox","id":"sh/2l4rap4f","slide":1,"text":"从 PMV 热舒适评价到可执行空调温度指令","textPreview":"从 PMV 热舒适评价到可执行空调温度指令","textChars":21,"textLines":1,"bbox":[74,305,600,32]}
+{"kind":"shape","id":"sh/3mds3u50","slide":1,"bbox":[74,370,150,28]}
+{"kind":"textbox","id":"sh/47mtczml","slide":1,"text":"办公 / 会议空间","textPreview":"办公 / 会议空间","textChars":9,"textLines":1,"bbox":[74,374,150,18]}
+{"kind":"shape","id":"sh/p8va54n6","slide":1,"bbox":[238,370,130,28]}
+{"kind":"textbox","id":"sh/mh8bm94z","slide":1,"text":"制冷 + 制热","textPreview":"制冷 + 制热","textChars":7,"textLines":1,"bbox":[238,374,130,18]}
+{"kind":"textbox","id":"sh/nihsfe54","slide":1,"text":"从环境输入到空调设定温度的可部署闭环","textPreview":"从环境输入到空调设定温度的可部署闭环","textChars":18,"textLines":1,"bbox":[74,430,570,28]}
+{"kind":"shape","id":"sh/f29gni5o","slide":1,"bbox":[840,130,290,410]}
+{"kind":"textbox","id":"sh/e1gfed43","slide":1,"text":"实时输入","textPreview":"实时输入","textChars":4,"textLines":1,"bbox":[875,165,220,24]}
+{"kind":"textbox","id":"sh/14rypsnu","slide":1,"text":"湿度 · 风速 · 工况\n当前设定 · 运行模式","textPreview":"湿度 · 风速 · 工况 | 当前设定 · 运行模式","textChars":24,"textLines":2,"bbox":[875,198,220,62]}
+{"kind":"textbox","id":"sh/03ihgnm9","slide":1,"text":"↓","textPreview":"↓","textChars":1,"textLines":1,"bbox":[955,275,60,38]}
+{"kind":"textbox","id":"sh/n69gr25k","slide":1,"text":"校准 PMV","textPreview":"校准 PMV","textChars":6,"textLines":1,"bbox":[875,320,220,28]}
+{"kind":"textbox","id":"sh/250zix4z","slide":1,"text":"↓","textPreview":"↓","textChars":1,"textLines":1,"bbox":[955,360,60,38]}
+{"kind":"textbox","id":"sh/p8rytsnq","slide":1,"text":"保持 / 调温","textPreview":"保持 / 调温","textChars":7,"textLines":1,"bbox":[875,408,220,28]}
+{"kind":"textbox","id":"sh/o7ihknm5","slide":1,"text":"输出目标温度与原因","textPreview":"输出目标温度与原因","textChars":9,"textLines":1,"bbox":[875,449,220,24]}
+{"kind":"textbox","id":"sh/butgv25w","slide":1,"text":"成果汇报","textPreview":"成果汇报","textChars":4,"textLines":1,"bbox":[74,620,180,20]}
+{"kind":"textbox","id":"sh/atkzmx4b","slide":1,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"notes","id":"nt/v6qrl8","slide":1,"text":""}
+{"kind":"slide","id":"sl/33qzng","slide":2,"title":"热舒适基础","textShapes":30}
+{"kind":"textbox","id":"sh/cful8rid","slide":2,"text":"热舒适基础","textPreview":"热舒适基础","textChars":5,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/belkfm1s","slide":2,"text":"PMV 把“冷不冷、热不热”变成可计算、可控制的统一刻度","textPreview":"PMV 把“冷不冷、热不热”变成可计算、可控制的统一刻度","textChars":28,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/qtcj6h0n","slide":2,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/ps32dwj2","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/oru14rih","slide":2,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"textbox","id":"sh/3q1kbm1w","slide":2,"text":"PMV = 预计平均热感觉  |  PPD = 预计不满意率","textPreview":"PMV = 预计平均热感觉  |  PPD = 预计不满意率","textChars":30,"textLines":1,"bbox":[70,160,700,28]}
+{"kind":"shape","id":"sh/2psj2h0b","slide":2,"bbox":[70,235,145,108]}
+{"kind":"textbox","id":"sh/1oj29cjq","slide":2,"text":"-3","textPreview":"-3","textChars":2,"textLines":1,"bbox":[70,252,145,28]}
+{"kind":"textbox","id":"sh/gna107i5","slide":2,"text":"冷","textPreview":"冷","textChars":1,"textLines":1,"bbox":[70,291,145,22]}
+{"kind":"textbox","id":"sh/et8rahsv","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[215,270,30,28]}
+{"kind":"shape","id":"sh/fuhsjm9g","slide":2,"bbox":[235,235,145,108]}
+{"kind":"textbox","id":"sh/gvq9cra1","slide":2,"text":"-2","textPreview":"-2","textChars":2,"textLines":1,"bbox":[235,252,145,28]}
+{"kind":"textbox","id":"sh/1wzalwrm","slide":2,"text":"凉","textPreview":"凉","textChars":1,"textLines":1,"bbox":[235,291,145,22]}
+{"kind":"textbox","id":"sh/6pormhsz","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[380,270,30,28]}
+{"kind":"shape","id":"sh/rqx8fmt4","slide":2,"bbox":[400,235,145,108]}
+{"kind":"textbox","id":"sh/srq98rap","slide":2,"text":"-1","textPreview":"-1","textChars":2,"textLines":1,"bbox":[400,252,145,28]}
+{"kind":"textbox","id":"sh/tszqhcba","slide":2,"text":"稍凉","textPreview":"稍凉","textChars":2,"textLines":1,"bbox":[400,291,145,22]}
+{"kind":"textbox","id":"sh/i1orixsn","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[545,270,30,28]}
+{"kind":"shape","id":"sh/j2x8b2t8","slide":2,"bbox":[565,235,145,108]}
+{"kind":"textbox","id":"sh/n6tojy90","slide":2,"text":"0","textPreview":"0","textChars":1,"textLines":1,"bbox":[565,252,145,28]}
+{"kind":"textbox","id":"sh/m5knat8f","slide":2,"text":"适中","textPreview":"适中","textChars":2,"textLines":1,"bbox":[565,291,145,22]}
+{"kind":"textbox","id":"sh/98v6l8r6","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[710,270,30,28]}
+{"kind":"shape","id":"sh/872pc3ql","slide":2,"bbox":[730,235,145,108]}
+{"kind":"textbox","id":"sh/vadoni9w","slide":2,"text":"+1","textPreview":"+1","textChars":2,"textLines":1,"bbox":[730,252,145,28]}
+{"kind":"textbox","id":"sh/a947ed8r","slide":2,"text":"稍暖","textPreview":"稍暖","textChars":2,"textLines":1,"bbox":[730,291,145,22]}
+{"kind":"textbox","id":"sh/hwv6ps72","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[875,270,30,28]}
+{"kind":"shape","id":"sh/wvmpgnqh","slide":2,"bbox":[895,235,145,108]}
+{"kind":"textbox","id":"sh/be9obe9s","slide":2,"text":"+2","textPreview":"+2","textChars":2,"textLines":1,"bbox":[895,252,145,28]}
+{"kind":"textbox","id":"sh/qd0n2987","slide":2,"text":"暖","textPreview":"暖","textChars":1,"textLines":1,"bbox":[895,291,145,22]}
+{"kind":"textbox","id":"sh/g7edwv2t","slide":2,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1040,270,30,28]}
+{"kind":"shape","id":"sh/h8nup03e","slide":2,"bbox":[1060,235,145,108]}
+{"kind":"textbox","id":"sh/u5wbulkn","slide":2,"text":"+3","textPreview":"+3","textChars":2,"textLines":1,"bbox":[1060,252,145,28]}
+{"kind":"textbox","id":"sh/f65cnql8","slide":2,"text":"热","textPreview":"热","textChars":1,"textLines":1,"bbox":[1060,291,145,22]}
+{"kind":"shape","id":"sh/s3utsb2x","slide":2,"bbox":[70,405,515,150]}
+{"kind":"textbox","id":"sh/t4nulg3i","slide":2,"text":"PMV 的输入","textPreview":"PMV 的输入","textChars":7,"textLines":1,"bbox":[96,428,150,24]}
+{"kind":"textbox","id":"sh/61cbq1kr","slide":2,"text":"空气温度  ·  辐射温度  ·  湿度\n空气流速  ·  着装 clo  ·  活动 met","textPreview":"空气温度  ·  辐射温度  ·  湿度 | 空气流速  ·  着装 clo  ·  活动 met","textChars":47,"textLines":2,"bbox":[96,472,435,52]}
+{"kind":"shape","id":"sh/72lcj6lc","slide":2,"bbox":[625,405,515,150]}
+{"kind":"textbox","id":"sh/czyd4f21","slide":2,"text":"为什么用于空调控制","textPreview":"为什么用于空调控制","textChars":9,"textLines":1,"bbox":[651,428,220,24]}
+{"kind":"textbox","id":"sh/d07uxkjm","slide":2,"text":"不仅看“几度”，还能反映湿度、风速\n和不同工况下人体的整体热感觉","textPreview":"不仅看“几度”，还能反映湿度、风速 | 和不同工况下人体的整体热感觉","textChars":32,"textLines":2,"bbox":[651,472,440,52]}
+{"kind":"textbox","id":"sh/94zapcjy","slide":2,"text":"控制目标：让当前设定温度的 PMV 落入“舒适 / 平衡 / 节能”模式区间；PPD 同步呈现热不满意风险。","textPreview":"控制目标：让当前设定温度的 PMV 落入“舒适 / 平衡 / 节能”模式区间；PPD 同步呈现热不满意风险。","textChars":54,"textLines":1,"bbox":[70,600,1080,28]}
+{"kind":"notes","id":"nt/33qzng","slide":2,"text":""}
+{"kind":"slide","id":"sl/n2i07h","slide":3,"title":"参数校准","textShapes":37}
+{"kind":"textbox","id":"sh/gj2p8vyx","slide":3,"text":"参数校准","textPreview":"参数校准","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/vitofqxc","slide":3,"text":"不改变 PMV 的物理骨架，只校准难以实时获得的参数","textPreview":"不改变 PMV 的物理骨架，只校准难以实时获得的参数","textChars":26,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/uhk76lgr","slide":3,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/p8v6l0fe","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/47mpcvy9","slide":3,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"shape","id":"sh/36dojaxo","slide":3,"bbox":[70,175,7,104]}
+{"kind":"textbox","id":"sh/i547a5g3","slide":3,"text":"最终个人级样本","textPreview":"最终个人级样本","textChars":7,"textLines":1,"bbox":[90,183,180,22]}
+{"kind":"textbox","id":"sh/lcb69gfa","slide":3,"text":"33,085","textPreview":"33,085","textChars":6,"textLines":1,"bbox":[90,207,185,38]}
+{"kind":"textbox","id":"sh/kbi50byp","slide":3,"text":"中国热舒适数据筛选后","textPreview":"中国热舒适数据筛选后","textChars":10,"textLines":1,"bbox":[90,251,185,18]}
+{"kind":"shape","id":"sh/qxgzi903","slide":3,"bbox":[315,175,7,104]}
+{"kind":"textbox","id":"sh/ry90reho","slide":3,"text":"制冷工况","textPreview":"制冷工况","textChars":4,"textLines":1,"bbox":[335,183,180,22]}
+{"kind":"textbox","id":"sh/szi1kji9","slide":3,"text":"8,943","textPreview":"8,943","textChars":5,"textLines":1,"bbox":[335,207,185,38]}
+{"kind":"textbox","id":"sh/d0ritozu","slide":3,"text":"独立校准一套参数","textPreview":"独立校准一套参数","textChars":8,"textLines":1,"bbox":[335,251,185,18]}
+{"kind":"shape","id":"sh/e10jm90z","slide":3,"bbox":[560,175,7,104]}
+{"kind":"textbox","id":"sh/f290vehk","slide":3,"text":"制热工况","textPreview":"制热工况","textChars":4,"textLines":1,"bbox":[580,183,180,22]}
+{"kind":"textbox","id":"sh/03i1oji5","slide":3,"text":"10,709","textPreview":"10,709","textChars":6,"textLines":1,"bbox":[580,207,185,38]}
+{"kind":"textbox","id":"sh/14rixozq","slide":3,"text":"独立校准一套参数","textPreview":"独立校准一套参数","textChars":8,"textLines":1,"bbox":[580,251,185,18]}
+{"kind":"shape","id":"sh/25kjqt0b","slide":3,"bbox":[850,175,320,104]}
+{"kind":"textbox","id":"sh/n6t0zyhw","slide":3,"text":"为什么不直接照搬默认 PMV？","textPreview":"为什么不直接照搬默认 PMV？","textChars":15,"textLines":1,"bbox":[875,188,270,20]}
+{"kind":"textbox","id":"sh/zut0nyx4","slide":3,"text":"Tr、clo、met 难以实时稳定获取；\n风速体感和中国人群偏好也会变化。","textPreview":"Tr、clo、met 难以实时稳定获取； | 风速体感和中国人群偏好也会变化。","textChars":37,"textLines":2,"bbox":[875,215,270,45]}
+{"kind":"shape","id":"sh/y9kzetwj","slide":3,"bbox":[70,330,1140,245]}
+{"kind":"textbox","id":"sh/lwvip8fu","slide":3,"text":"最终使用的“固定经验阈值 + 仅优化 PMV 参数”设置","textPreview":"最终使用的“固定经验阈值 + 仅优化 PMV 参数”设置","textChars":28,"textLines":1,"bbox":[94,352,650,26]}
+{"kind":"textbox","id":"sh/kv2hg3e9","slide":3,"text":"参数","textPreview":"参数","textChars":2,"textLines":1,"bbox":[94,397,120,24]}
+{"kind":"textbox","id":"sh/b6tgjexs","slide":3,"text":"制冷","textPreview":"制冷","textChars":2,"textLines":1,"bbox":[214,397,190,24]}
+{"kind":"textbox","id":"sh/a5kzatg7","slide":3,"text":"制热","textPreview":"制热","textChars":2,"textLines":1,"bbox":[404,397,190,24]}
+{"kind":"textbox","id":"sh/x8bilofy","slide":3,"text":"控制中的作用","textPreview":"控制中的作用","textChars":6,"textLines":1,"bbox":[594,397,460,24]}
+{"kind":"shape","id":"sh/c72hcjed","slide":3,"bbox":[94,457,1040,1]}
+{"kind":"textbox","id":"sh/n29gfexw","slide":3,"text":"clo","textPreview":"clo","textChars":3,"textLines":1,"bbox":[94,431,120,24]}
+{"kind":"textbox","id":"sh/210z69gb","slide":3,"text":"0.35","textPreview":"0.35","textChars":4,"textLines":1,"bbox":[214,431,190,24]}
+{"kind":"textbox","id":"sh/s7yxgfet","slide":3,"text":"0.90","textPreview":"0.90","textChars":4,"textLines":1,"bbox":[404,431,190,24]}
+{"kind":"textbox","id":"sh/d87e9kve","slide":3,"text":"代表不同冷热工况下的整体着装","textPreview":"代表不同冷热工况下的整体着装","textChars":14,"textLines":1,"bbox":[594,431,460,24]}
+{"kind":"shape","id":"sh/q5wfe5w3","slide":3,"bbox":[94,491,1040,1]}
+{"kind":"textbox","id":"sh/r6pw7ado","slide":3,"text":"met_eff","textPreview":"met_eff","textChars":7,"textLines":1,"bbox":[94,465,120,24]}
+{"kind":"textbox","id":"sh/0byxkfu5","slide":3,"text":"1.3306","textPreview":"1.3306","textChars":6,"textLines":1,"bbox":[214,465,190,24]}
+{"kind":"textbox","id":"sh/1c7edkvq","slide":3,"text":"1.3310","textPreview":"1.3310","textChars":6,"textLines":1,"bbox":[404,465,190,24]}
+{"kind":"textbox","id":"sh/e9gfipcz","slide":3,"text":"代表办公/会议空间有效活动水平","textPreview":"代表办公/会议空间有效活动水平","textChars":15,"textLines":1,"bbox":[594,465,460,24]}
+{"kind":"shape","id":"sh/fapwbudk","slide":3,"bbox":[94,525,1040,1]}
+{"kind":"textbox","id":"sh/wfed8ve1","slide":3,"text":"delta_tr","textPreview":"delta_tr","textChars":8,"textLines":1,"bbox":[94,499,120,24]}
+{"kind":"textbox","id":"sh/hgne10v6","slide":3,"text":"-0.9544°C","textPreview":"-0.9544°C","textChars":9,"textLines":1,"bbox":[214,499,190,24]}
+{"kind":"textbox","id":"sh/98jexkz2","slide":3,"text":"-0.9521°C","textPreview":"-0.9521°C","textChars":9,"textLines":1,"bbox":[404,499,190,24]}
+{"kind":"textbox","id":"sh/87ax4fih","slide":3,"text":"用空气温度近似辐射温度","textPreview":"用空气温度近似辐射温度","textChars":11,"textLines":1,"bbox":[594,499,460,24]}
+{"kind":"shape","id":"sh/nmhwvahw","slide":3,"bbox":[94,559,1040,1]}
+{"kind":"textbox","id":"sh/ml8f2p0b","slide":3,"text":"风速系数","textPreview":"风速系数","textChars":4,"textLines":1,"bbox":[94,533,120,24]}
+{"kind":"textbox","id":"sh/lkzetkzq","slide":3,"text":"0.5767","textPreview":"0.5767","textChars":6,"textLines":1,"bbox":[214,533,190,24]}
+{"kind":"textbox","id":"sh/0jqx0fi5","slide":3,"text":"1.5954","textPreview":"1.5954","textChars":6,"textLines":1,"bbox":[404,533,190,24]}
+{"kind":"textbox","id":"sh/zihwrah0","slide":3,"text":"把传感器风速换成有效风速","textPreview":"把传感器风速换成有效风速","textChars":12,"textLines":1,"bbox":[594,533,460,24]}
+{"kind":"textbox","id":"sh/yh8fy50f","slide":3,"text":"模式阈值固定：舒适 [-0.5, 0.5]  ·  平衡 [-1, 1]  ·  节能：按制冷偏暖 / 制热偏凉","textPreview":"模式阈值固定：舒适 [-0.5, 0.5]  ·  平衡 [-1, 1]  ·  节能：按制冷偏暖 / 制热偏凉","textChars":56,"textLines":1,"bbox":[70,615,1080,24]}
+{"kind":"notes","id":"nt/n2i07h","slide":3,"text":""}
+{"kind":"slide","id":"sl/ucf5tl","slide":4,"title":"数据验证","textShapes":44}
+{"kind":"textbox","id":"sh/p032l4jq","slide":4,"text":"数据验证","textPreview":"数据验证","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/2xcjq90z","slide":4,"text":"校准参数在中国个人级数据上接受三种模式的逐项检验","textPreview":"校准参数在中国个人级数据上接受三种模式的逐项检验","textChars":24,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/nylkje1k","slide":4,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/0vu1ozi9","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/1w32h4ju","slide":4,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"textbox","id":"sh/e9cjmp03","slide":4,"text":"基线：六个原始字段直接计算的 Fanger PMV  ·  阈值不变：舒适 [-0.5, 0.5]  ·  平衡 [-1, 1]","textPreview":"基线：六个原始字段直接计算的 Fanger PMV  ·  阈值不变：舒适 [-0.5, 0.5]  ·  平衡 [-1, 1]","textChars":64,"textLines":1,"bbox":[70,160,1090,22]}
+{"kind":"shape","id":"sh/falkfu1o","slide":4,"bbox":[70,215,500,292]}
+{"kind":"textbox","id":"sh/s7a1kfix","slide":4,"text":"制冷工况","textPreview":"制冷工况","textChars":4,"textLines":1,"bbox":[94,236,330,25]}
+{"kind":"shape","id":"sh/d8j2dkji","slide":4,"bbox":[415,235,120,28]}
+{"kind":"textbox","id":"sh/lgfaxwny","slide":4,"text":"样本 8,943 条","textPreview":"样本 8,943 条","textChars":10,"textLines":1,"bbox":[415,239,120,18]}
+{"kind":"textbox","id":"sh/kf6t4bmd","slide":4,"text":"模式","textPreview":"模式","textChars":2,"textLines":1,"bbox":[98,285,145,20]}
+{"kind":"textbox","id":"sh/zedsv658","slide":4,"text":"六字段 PMV","textPreview":"六字段 PMV","textChars":7,"textLines":1,"bbox":[243,285,115,20]}
+{"kind":"textbox","id":"sh/yd4r214n","slide":4,"text":"校准 PMV","textPreview":"校准 PMV","textChars":6,"textLines":1,"bbox":[358,285,115,20]}
+{"kind":"textbox","id":"sh/xcvatwn2","slide":4,"text":"变化","textPreview":"变化","textChars":2,"textLines":1,"bbox":[473,285,115,20]}
+{"kind":"shape","id":"sh/cbm90rmh","slide":4,"bbox":[98,353,440,1]}
+{"kind":"textbox","id":"sh/badsrm5w","slide":4,"text":"舒适","textPreview":"舒适","textChars":2,"textLines":1,"bbox":[98,324,110,22]}
+{"kind":"textbox","id":"sh/a94ryh4b","slide":4,"text":"0.548","textPreview":"0.548","textChars":5,"textLines":1,"bbox":[243,324,80,22]}
+{"kind":"textbox","id":"sh/povapcnq","slide":4,"text":"0.616","textPreview":"0.616","textChars":5,"textLines":1,"bbox":[358,324,80,22]}
+{"kind":"textbox","id":"sh/on29wrml","slide":4,"text":"+0.068","textPreview":"+0.068","textChars":6,"textLines":1,"bbox":[458,324,75,22]}
+{"kind":"shape","id":"sh/03q1sbyd","slide":4,"bbox":[98,397,440,1]}
+{"kind":"textbox","id":"sh/14z21gzy","slide":4,"text":"平衡","textPreview":"平衡","textChars":2,"textLines":1,"bbox":[98,368,110,22]}
+{"kind":"textbox","id":"sh/e18jqlgn","slide":4,"text":"0.850","textPreview":"0.850","textChars":5,"textLines":1,"bbox":[243,368,80,22]}
+{"kind":"textbox","id":"sh/f2hkz6hs","slide":4,"text":"0.899","textPreview":"0.899","textChars":5,"textLines":1,"bbox":[358,368,80,22]}
+{"kind":"textbox","id":"sh/szq1obyh","slide":4,"text":"+0.049","textPreview":"+0.049","textChars":6,"textLines":1,"bbox":[458,368,75,22]}
+{"kind":"shape","id":"sh/d0zixgz2","slide":4,"bbox":[98,441,440,1]}
+{"kind":"textbox","id":"sh/qdojm1gb","slide":4,"text":"节能","textPreview":"节能","textChars":2,"textLines":1,"bbox":[98,412,110,22]}
+{"kind":"textbox","id":"sh/rex0v6hw","slide":4,"text":"0.170","textPreview":"0.170","textChars":5,"textLines":1,"bbox":[243,412,80,22]}
+{"kind":"textbox","id":"sh/cva10vyl","slide":4,"text":"0.197","textPreview":"0.197","textChars":5,"textLines":1,"bbox":[358,412,80,22]}
+{"kind":"textbox","id":"sh/xwj290z6","slide":4,"text":"+0.027","textPreview":"+0.027","textChars":6,"textLines":1,"bbox":[458,412,75,22]}
+{"kind":"textbox","id":"sh/7q54zu18","slide":4,"text":"加权 F1：0.563  →  0.617  (+0.054)","textPreview":"加权 F1：0.563  →  0.617  (+0.054)","textChars":31,"textLines":1,"bbox":[98,466,440,20]}
+{"kind":"shape","id":"sh/mpwn6p0n","slide":4,"bbox":[640,215,500,292]}
+{"kind":"textbox","id":"sh/9snm14je","slide":4,"text":"制热工况","textPreview":"制热工况","textChars":4,"textLines":1,"bbox":[664,236,330,25]}
+{"kind":"shape","id":"sh/8re58zit","slide":4,"bbox":[985,235,120,28]}
+{"kind":"textbox","id":"sh/vu543e1k","slide":4,"text":"样本 10,709 条","textPreview":"样本 10,709 条","textChars":11,"textLines":1,"bbox":[985,239,120,18]}
+{"kind":"textbox","id":"sh/utwna90z","slide":4,"text":"模式","textPreview":"模式","textChars":2,"textLines":1,"bbox":[668,285,145,20]}
+{"kind":"textbox","id":"sh/hwnm5oja","slide":4,"text":"六字段 PMV","textPreview":"六字段 PMV","textChars":7,"textLines":1,"bbox":[813,285,115,20]}
+{"kind":"textbox","id":"sh/wve5cji5","slide":4,"text":"校准 PMV","textPreview":"校准 PMV","textChars":6,"textLines":1,"bbox":[928,285,115,20]}
+{"kind":"textbox","id":"sh/byl4ra10","slide":4,"text":"变化","textPreview":"变化","textChars":2,"textLines":1,"bbox":[1043,285,115,20]}
+{"kind":"shape","id":"sh/axs3y50v","slide":4,"bbox":[668,353,440,1]}
+{"kind":"textbox","id":"sh/2hwnep8b","slide":4,"text":"舒适","textPreview":"舒适","textChars":2,"textLines":1,"bbox":[668,324,110,22]}
+{"kind":"textbox","id":"sh/3i547u9w","slide":4,"text":"0.515","textPreview":"0.515","textChars":5,"textLines":1,"bbox":[813,324,80,22]}
+{"kind":"textbox","id":"sh/ojy5gfqh","slide":4,"text":"0.520","textPreview":"0.520","textChars":5,"textLines":1,"bbox":[928,324,80,22]}
+{"kind":"textbox","id":"sh/p47m9kr2","slide":4,"text":"+0.005","textPreview":"+0.005","textChars":6,"textLines":1,"bbox":[1028,324,75,22]}
+{"kind":"shape","id":"sh/q5gnip8n","slide":4,"bbox":[668,397,440,1]}
+{"kind":"textbox","id":"sh/b6p4bu98","slide":4,"text":"平衡","textPreview":"平衡","textChars":2,"textLines":1,"bbox":[668,368,110,22]}
+{"kind":"textbox","id":"sh/c7y5kzqt","slide":4,"text":"0.769","textPreview":"0.769","textChars":5,"textLines":1,"bbox":[813,368,80,22]}
+{"kind":"textbox","id":"sh/d87md4ry","slide":4,"text":"0.835","textPreview":"0.835","textChars":5,"textLines":1,"bbox":[928,368,80,22]}
+{"kind":"textbox","id":"sh/y9gnm98j","slide":4,"text":"+0.066","textPreview":"+0.066","textChars":6,"textLines":1,"bbox":[1028,368,75,22]}
+{"kind":"shape","id":"sh/za94fe94","slide":4,"bbox":[668,441,440,1]}
+{"kind":"textbox","id":"sh/94bq58b6","slide":4,"text":"节能","textPreview":"节能","textChars":2,"textLines":1,"bbox":[668,412,110,22]}
+{"kind":"textbox","id":"sh/832pc3a1","slide":4,"text":"0.077","textPreview":"0.077","textChars":5,"textLines":1,"bbox":[813,412,80,22]}
+{"kind":"textbox","id":"sh/n2t83ytg","slide":4,"text":"0.117","textPreview":"0.117","textChars":5,"textLines":1,"bbox":[928,412,80,22]}
+{"kind":"textbox","id":"sh/m107atsv","slide":4,"text":"+0.040","textPreview":"+0.040","textChars":6,"textLines":1,"bbox":[1028,412,75,22]}
+{"kind":"textbox","id":"sh/h8bq98bi","slide":4,"text":"加权 F1：0.504  →  0.534  (+0.030)","textPreview":"加权 F1：0.504  →  0.534  (+0.030)","textChars":31,"textLines":1,"bbox":[668,466,440,20]}
+{"kind":"shape","id":"sh/w72pg3ax","slide":4,"bbox":[150,555,980,72]}
+{"kind":"textbox","id":"sh/v6t87ytc","slide":4,"text":"结论：相较于直接使用六个原始字段计算 PMV，校准参数在制冷、制热的三种模式上均提高了匹配度。","textPreview":"结论：相较于直接使用六个原始字段计算 PMV，校准参数在制冷、制热的三种模式上均提高了匹配度。","textChars":47,"textLines":1,"bbox":[180,576,920,28]}
+{"kind":"notes","id":"nt/ucf5tl","slide":4,"text":""}
+{"kind":"slide","id":"sl/9axeoz","slide":5,"title":"控制流程","textShapes":24}
+{"kind":"textbox","id":"sh/25c3yt0z","slide":5,"text":"控制流程","textPreview":"控制流程","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/p8nm98zq","slide":5,"text":"从传感器与空调状态，到一条可执行的温度指令","textPreview":"从传感器与空调状态，到一条可执行的温度指令","textChars":21,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/o7ul03i5","slide":5,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/f2lk3yho","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/e1c3ut03","slide":5,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"shape","id":"sh/14325oze","slide":5,"bbox":[70,210,190,104]}
+{"kind":"textbox","id":"sh/03ulw3i9","slide":5,"text":"读取输入","textPreview":"读取输入","textChars":4,"textLines":1,"bbox":[95,229,140,24]}
+{"kind":"textbox","id":"sh/re1kzehc","slide":5,"text":"RH · 风速 · 当前设定\n工况 · 运行模式","textPreview":"RH · 风速 · 当前设定 | 工况 · 运行模式","textChars":24,"textLines":2,"bbox":[95,263,140,34]}
+{"kind":"textbox","id":"sh/qds3q90r","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[266,247,44,28]}
+{"kind":"shape","id":"sh/cfm10rqp","slide":5,"bbox":[315,210,190,104]}
+{"kind":"textbox","id":"sh/dgvitc7a","slide":5,"text":"选择校准参数","textPreview":"选择校准参数","textChars":6,"textLines":1,"bbox":[338,229,145,24]}
+{"kind":"textbox","id":"sh/qt4jyh8j","slide":5,"text":"制冷 / 制热\n对应 clo、met、Tr、风速系数","textPreview":"制冷 / 制热 | 对应 clo、met、Tr、风速系数","textChars":26,"textLines":2,"bbox":[335,263,150,34]}
+{"kind":"textbox","id":"sh/bed0rmp4","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[510,247,44,28]}
+{"kind":"shape","id":"sh/or21w7qt","slide":5,"bbox":[560,210,190,104]}
+{"kind":"textbox","id":"sh/psvipc7y","slide":5,"text":"计算 PMV / PPD","textPreview":"计算 PMV / PPD","textChars":12,"textLines":1,"bbox":[579,229,152,24]}
+{"kind":"textbox","id":"sh/2pkzux8n","slide":5,"text":"当前设定温度的\n热感觉与不满意风险","textPreview":"当前设定温度的 | 热感觉与不满意风险","textChars":17,"textLines":2,"bbox":[580,263,150,34]}
+{"kind":"textbox","id":"sh/3qt0n2p8","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[755,247,44,28]}
+{"kind":"shape","id":"sh/8n618b6x","slide":5,"bbox":[805,205,320,114]}
+{"kind":"textbox","id":"sh/9ofi1w7i","slide":5,"text":"当前设定 PMV 是否落入模式区间？","textPreview":"当前设定 PMV 是否落入模式区间？","textChars":18,"textLines":1,"bbox":[825,223,280,26]}
+{"kind":"textbox","id":"sh/h4bilwzm","slide":5,"text":"舒适 [-0.5, 0.5]   平衡 [-1, 1]\n节能：制冷偏暖 / 制热偏凉","textPreview":"舒适 [-0.5, 0.5]   平衡 [-1, 1] | 节能：制冷偏暖 / 制热偏凉","textChars":42,"textLines":2,"bbox":[835,263,260,36]}
+{"kind":"textbox","id":"sh/g321sry1","slide":5,"text":"是","textPreview":"是","textChars":1,"textLines":1,"bbox":[925,350,50,22]}
+{"kind":"textbox","id":"sh/v2t0jmhg","slide":5,"text":"否","textPreview":"否","textChars":1,"textLines":1,"bbox":[1065,350,50,22]}
+{"kind":"textbox","id":"sh/u1kjq1gv","slide":5,"text":"↓","textPreview":"↓","textChars":1,"textLines":1,"bbox":[925,370,50,30]}
+{"kind":"textbox","id":"sh/t0bihwza","slide":5,"text":"↓","textPreview":"↓","textChars":1,"textLines":1,"bbox":[1065,370,50,30]}
+{"kind":"shape","id":"sh/8z2hory5","slide":5,"bbox":[790,420,180,90]}
+{"kind":"textbox","id":"sh/7yt0fmhk","slide":5,"text":"保持当前设定","textPreview":"保持当前设定","textChars":6,"textLines":1,"bbox":[810,443,140,24]}
+{"kind":"textbox","id":"sh/md0zmhgz","slide":5,"text":"记录 PMV / PPD","textPreview":"记录 PMV / PPD","textChars":12,"textLines":1,"bbox":[810,474,140,18]}
+{"kind":"shape","id":"sh/lcridcze","slide":5,"bbox":[1000,420,180,90]}
+{"kind":"textbox","id":"sh/kbihk7yt","slide":5,"text":"反算目标温度","textPreview":"反算目标温度","textChars":6,"textLines":1,"bbox":[1020,441,140,24]}
+{"kind":"textbox","id":"sh/ahgfudwr","slide":5,"text":"限幅后下发设备","textPreview":"限幅后下发设备","textChars":7,"textLines":1,"bbox":[1020,474,140,18]}
+{"kind":"textbox","id":"sh/bipgnixc","slide":5,"text":"温度段同时可枚举输出，供网页展示与运维解释。","textPreview":"温度段同时可枚举输出，供网页展示与运维解释。","textChars":22,"textLines":1,"bbox":[70,590,740,25]}
+{"kind":"notes","id":"nt/9axeoz","slide":5,"text":""}
+{"kind":"slide","id":"sl/7r1pn2","slide":6,"title":"控制示例","textShapes":20}
+{"kind":"textbox","id":"sh/61onuxwv","slide":6,"text":"控制示例","textPreview":"控制示例","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/t4f65cv6","slide":6,"text":"27°C 的制冷舒适模式设定，系统为什么建议调到 25.2°C？","textPreview":"27°C 的制冷舒适模式设定，系统为什么建议调到 25.2°C？","textChars":32,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/s365w7e1","slide":6,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/jyd4z2d4","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/ix4nqxwj","slide":6,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"shape","id":"sh/50v61sva","slide":6,"bbox":[70,195,250,320]}
+{"kind":"textbox","id":"sh/kzm5snep","slide":6,"text":"输入","textPreview":"输入","textChars":2,"textLines":1,"bbox":[96,222,120,26]}
+{"kind":"textbox","id":"sh/3uhobmdo","slide":6,"text":"工况：制冷\n模式：舒适\n室温：26.0°C\n设定：27.0°C\nRH：50% · 风速：0.10m/s","textPreview":"工况：制冷 | 模式：舒适 | 室温：26.0°C | 设定：27.0°C | RH：50% · 风速：0.10m/s","textChars":51,"textLines":5,"bbox":[96,275,195,130]}
+{"kind":"shape","id":"sh/2t8n2hw3","slide":6,"bbox":[96,442,170,28]}
+{"kind":"textbox","id":"sh/c76x4rix","slide":6,"text":"设备范围 16–32°C","textPreview":"设备范围 16–32°C","textChars":12,"textLines":1,"bbox":[96,446,170,18]}
+{"kind":"textbox","id":"sh/dszedczi","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[335,333,55,28]}
+{"kind":"shape","id":"sh/q5ov2h0r","slide":6,"bbox":[400,195,250,320]}
+{"kind":"textbox","id":"sh/b6xwbmhc","slide":6,"text":"校准 PMV","textPreview":"校准 PMV","textChars":6,"textLines":1,"bbox":[426,222,150,26]}
+{"kind":"textbox","id":"sh/436d07il","slide":6,"text":"设定温度 PMV","textPreview":"设定温度 PMV","textChars":8,"textLines":1,"bbox":[426,280,190,20]}
+{"kind":"textbox","id":"sh/p4fe9cz6","slide":6,"text":"+0.57","textPreview":"+0.57","textChars":5,"textLines":1,"bbox":[426,309,190,48]}
+{"kind":"textbox","id":"sh/21ovyx0v","slide":6,"text":"PPD 11.9%","textPreview":"PPD 11.9%","textChars":9,"textLines":1,"bbox":[426,367,190,24]}
+{"kind":"shape","id":"sh/32xw72hg","slide":6,"bbox":[426,430,190,28]}
+{"kind":"textbox","id":"sh/gzmdw7ip","slide":6,"text":"舒适区间 [-0.5, 0.5]","textPreview":"舒适区间 [-0.5, 0.5]","textChars":16,"textLines":1,"bbox":[426,434,190,18]}
+{"kind":"textbox","id":"sh/h0fe5sja","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[665,333,55,28]}
+{"kind":"shape","id":"sh/hw7u9oby","slide":6,"bbox":[730,195,410,320]}
+{"kind":"textbox","id":"sh/wvet0jad","slide":6,"text":"输出控制指令","textPreview":"输出控制指令","textChars":6,"textLines":1,"bbox":[760,222,220,26]}
+{"kind":"textbox","id":"sh/vu5c7et8","slide":6,"text":"建议调整","textPreview":"建议调整","textChars":4,"textLines":1,"bbox":[760,280,180,24]}
+{"kind":"textbox","id":"sh/utwby9sn","slide":6,"text":"25.2°C","textPreview":"25.2°C","textChars":6,"textLines":1,"bbox":[760,312,250,58]}
+{"kind":"textbox","id":"sh/9snu5ob2","slide":6,"text":"舒适温度段：23.6–26.7°C","textPreview":"舒适温度段：23.6–26.7°C","textChars":17,"textLines":1,"bbox":[760,386,320,22]}
+{"kind":"textbox","id":"sh/8retwjah","slide":6,"text":"原因：当前设定 PMV 超出舒适区间","textPreview":"原因：当前设定 PMV 超出舒适区间","textChars":18,"textLines":1,"bbox":[760,440,330,20]}
+{"kind":"textbox","id":"sh/7q5c3etw","slide":6,"text":"PPD 用于呈现热不满意风险；是否调整由 PMV 是否落入当前模式区间决定。","textPreview":"PPD 用于呈现热不满意风险；是否调整由 PMV 是否落入当前模式区间决定。","textChars":38,"textLines":1,"bbox":[70,590,1100,25]}
+{"kind":"notes","id":"nt/7r1pn2","slide":6,"text":""}
+{"kind":"slide","id":"sl/qt8z7y","slide":7,"title":"本地验证工具","textShapes":29}
+{"kind":"textbox","id":"sh/vedgni1c","slide":7,"text":"本地验证工具","textPreview":"本地验证工具","textChars":6,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/gfmhwnix","slide":7,"text":"把控制算法变成可调、可看、可验证的本地工具","textPreview":"把控制算法变成可调、可看、可验证的本地工具","textChars":21,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/hgvypsji","slide":7,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/694zqt0v","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/7adgjy1g","slide":7,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"shape","id":"sh/8bmhs3i1","slide":7,"bbox":[70,175,1140,410]}
+{"kind":"shape","id":"sh/tcvyl8jm","slide":7,"bbox":[70,175,1140,46]}
+{"kind":"textbox","id":"sh/q5oz2x0z","slide":7,"text":"PMV 空调温度控制台","textPreview":"PMV 空调温度控制台","textChars":11,"textLines":1,"bbox":[95,188,360,22]}
+{"kind":"shape","id":"sh/r6xgv21k","slide":7,"bbox":[1050,184,120,28]}
+{"kind":"textbox","id":"sh/32tkrqdo","slide":7,"text":"本地运行","textPreview":"本地运行","textChars":4,"textLines":1,"bbox":[1050,188,120,18]}
+{"kind":"shape","id":"sh/21k3ilc3","slide":7,"bbox":[95,245,310,290]}
+{"kind":"textbox","id":"sh/p4b2t0vu","slide":7,"text":"实时输入","textPreview":"实时输入","textChars":4,"textLines":1,"bbox":[120,268,150,24]}
+{"kind":"textbox","id":"sh/o32lkvu9","slide":7,"text":"工况","textPreview":"工况","textChars":2,"textLines":1,"bbox":[120,312,100,20]}
+{"kind":"shape","id":"sh/b6dkvqd0","slide":7,"bbox":[230,306,140,26]}
+{"kind":"textbox","id":"sh/q5k3mlcf","slide":7,"text":"制冷","textPreview":"制冷","textChars":2,"textLines":1,"bbox":[242,311,110,17]}
+{"kind":"textbox","id":"sh/d8v2x0vq","slide":7,"text":"控制模式","textPreview":"控制模式","textChars":4,"textLines":1,"bbox":[120,350,100,20]}
+{"kind":"shape","id":"sh/c7mlovu5","slide":7,"bbox":[230,344,140,26]}
+{"kind":"textbox","id":"sh/zudkzadw","slide":7,"text":"舒适","textPreview":"舒适","textChars":2,"textLines":1,"bbox":[242,349,110,17]}
+{"kind":"textbox","id":"sh/y943q5cb","slide":7,"text":"相对湿度","textPreview":"相对湿度","textChars":4,"textLines":1,"bbox":[120,388,100,20]}
+{"kind":"shape","id":"sh/ap8ny9wj","slide":7,"bbox":[230,382,140,26]}
+{"kind":"textbox","id":"sh/vqhorex4","slide":7,"text":"50 %","textPreview":"50 %","textChars":4,"textLines":1,"bbox":[242,387,110,17]}
+{"kind":"textbox","id":"sh/wrq50jep","slide":7,"text":"空气流速","textPreview":"空气流速","textChars":4,"textLines":1,"bbox":[120,426,100,20]}
+{"kind":"shape","id":"sh/xsz6t4fa","slide":7,"bbox":[230,420,140,26]}
+{"kind":"textbox","id":"sh/m1onupwn","slide":7,"text":"0.10 m/s","textPreview":"0.10 m/s","textChars":8,"textLines":1,"bbox":[242,425,110,17]}
+{"kind":"textbox","id":"sh/n2x4nux8","slide":7,"text":"当前设定","textPreview":"当前设定","textChars":4,"textLines":1,"bbox":[120,464,100,20]}
+{"kind":"shape","id":"sh/8365wzed","slide":7,"bbox":[230,458,140,26]}
+{"kind":"textbox","id":"sh/9of6p4fy","slide":7,"text":"27.0 °C","textPreview":"27.0 °C","textChars":7,"textLines":1,"bbox":[242,463,110,17]}
+{"kind":"shape","id":"sh/6xsn6twr","slide":7,"bbox":[435,245,325,290]}
+{"kind":"textbox","id":"sh/7y1ozyxc","slide":7,"text":"本次计算","textPreview":"本次计算","textChars":4,"textLines":1,"bbox":[460,268,170,24]}
+{"kind":"textbox","id":"sh/1s3qpsze","slide":7,"text":"当前 PMV","textPreview":"当前 PMV","textChars":6,"textLines":1,"bbox":[460,320,115,18]}
+{"kind":"textbox","id":"sh/gru9wnyt","slide":7,"text":"+0.57","textPreview":"+0.57","textChars":5,"textLines":1,"bbox":[590,308,135,38]}
+{"kind":"textbox","id":"sh/fql8nih8","slide":7,"text":"当前 PPD","textPreview":"当前 PPD","textChars":6,"textLines":1,"bbox":[460,375,115,18]}
+{"kind":"textbox","id":"sh/upc7udg3","slide":7,"text":"11.9%","textPreview":"11.9%","textChars":5,"textLines":1,"bbox":[590,363,135,38]}
+{"kind":"shape","id":"sh/to3ql8zi","slide":7,"bbox":[460,433,250,10]}
+{"kind":"shape","id":"sh/snaps3yx","slide":7,"bbox":[535,433,110,10]}
+{"kind":"textbox","id":"sh/7m18jihc","slide":7,"text":"舒适区间  -0.5          0.5","textPreview":"舒适区间  -0.5          0.5","textChars":23,"textLines":1,"bbox":[460,459,250,18]}
+{"kind":"shape","id":"sh/6ls7qdgr","slide":7,"bbox":[790,245,380,290]}
+{"kind":"textbox","id":"sh/dknqxczm","slide":7,"text":"控制结果","textPreview":"控制结果","textChars":4,"textLines":1,"bbox":[815,268,180,24]}
+{"kind":"shape","id":"sh/cje947y1","slide":7,"bbox":[815,310,105,28]}
+{"kind":"textbox","id":"sh/kn2ho7yx","slide":7,"text":"建议调整","textPreview":"建议调整","textChars":4,"textLines":1,"bbox":[815,314,105,18]}
+{"kind":"textbox","id":"sh/lobyxczi","slide":7,"text":"推荐设定温度","textPreview":"推荐设定温度","textChars":6,"textLines":1,"bbox":[815,365,150,18]}
+{"kind":"textbox","id":"sh/ylkzmxgr","slide":7,"text":"25.2°C","textPreview":"25.2°C","textChars":6,"textLines":1,"bbox":[815,392,220,48]}
+{"kind":"textbox","id":"sh/jmtgv2hc","slide":7,"text":"舒适温度段 23.6–26.7°C","textPreview":"舒适温度段 23.6–26.7°C","textChars":17,"textLines":1,"bbox":[815,470,285,20]}
+{"kind":"textbox","id":"sh/srmhsryt","slide":7,"text":"用途：调节输入 → 查看三模式温度段、PMV/PPD 与保持或调温结论 → 验证控制逻辑","textPreview":"用途：调节输入 → 查看三模式温度段、PMV/PPD 与保持或调温结论 → 验证控制逻辑","textChars":44,"textLines":1,"bbox":[70,615,1120,25]}
+{"kind":"notes","id":"nt/qt8z7y","slide":7,"text":""}
+{"kind":"slide","id":"sl/ghqi4c","slide":8,"title":"性能对照","textShapes":19}
+{"kind":"textbox","id":"sh/upob65cb","slide":8,"text":"性能对照","textPreview":"性能对照","textChars":4,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/1sfah0v2","slide":8,"text":"机器学习分类能力更强，但 PMV 更适合直接生成控制温度段","textPreview":"机器学习分类能力更强，但 PMV 更适合直接生成控制温度段","textChars":29,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/gr6t8vuh","slide":8,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/7mdsbqd0","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/6l4b2lcf","slide":8,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"textbox","id":"sh/tofad0v6","slide":8,"text":"个人级数据集 · 加权 F1（舒适 0.5 / 平衡 0.3 / 节能 0.2）","textPreview":"个人级数据集 · 加权 F1（舒适 0.5 / 平衡 0.3 / 节能 0.2）","textChars":40,"textLines":1,"bbox":[70,160,620,22]}
+{"kind":"shape","id":"sh/sn6t4vul","slide":8,"bbox":[120,540,560,2]}
+{"kind":"textbox","id":"sh/bihcnad4","slide":8,"text":"制冷","textPreview":"制冷","textChars":2,"textLines":1,"bbox":[120,565,100,22]}
+{"kind":"textbox","id":"sh/qh8bepcj","slide":8,"text":"制热","textPreview":"制热","textChars":2,"textLines":1,"bbox":[420,565,100,22]}
+{"kind":"shape","id":"sh/gnylg76p","slide":8,"bbox":[120,317.81,46,222.19]}
+{"kind":"textbox","id":"sh/ho7m9cna","slide":8,"text":"PMV","textPreview":"PMV","textChars":3,"textLines":1,"bbox":[108,552,70,20]}
+{"kind":"textbox","id":"sh/u1w3exoj","slide":8,"text":"0.6172","textPreview":"0.6172","textChars":6,"textLines":1,"bbox":[98,291.81,90,20]}
+{"kind":"shape","id":"sh/fmp47254","slide":8,"bbox":[190,317.66,46,222.34]}
+{"kind":"textbox","id":"sh/szelc76t","slide":8,"text":"GB 测试","textPreview":"GB 测试","textChars":5,"textLines":1,"bbox":[178,552,70,20]}
+{"kind":"textbox","id":"sh/t0nm5sny","slide":8,"text":"0.6176","textPreview":"0.6176","textChars":6,"textLines":1,"bbox":[168,291.66,90,20]}
+{"kind":"shape","id":"sh/6xw3axon","slide":8,"bbox":[420,347.83,46,192.17]}
+{"kind":"textbox","id":"sh/7y543258","slide":8,"text":"PMV","textPreview":"PMV","textChars":3,"textLines":1,"bbox":[408,552,70,20]}
+{"kind":"textbox","id":"sh/kvel8n6h","slide":8,"text":"0.5338","textPreview":"0.5338","textChars":6,"textLines":1,"bbox":[398,321.83,90,20]}
+{"kind":"shape","id":"sh/5wn21sn2","slide":8,"bbox":[490,320.69,46,219.31]}
+{"kind":"textbox","id":"sh/lsf25ozq","slide":8,"text":"GB 测试","textPreview":"GB 测试","textChars":5,"textLines":1,"bbox":[478,552,70,20]}
+{"kind":"textbox","id":"sh/kr61wjyl","slide":8,"text":"0.6092","textPreview":"0.6092","textChars":6,"textLines":1,"bbox":[468,294.69,90,20]}
+{"kind":"shape","id":"sh/zqx03eh0","slide":8,"bbox":[750,185,420,105]}
+{"kind":"textbox","id":"sh/yp4ju9gf","slide":8,"text":"Gradient Boosting 的优势","textPreview":"Gradient Boosting 的优势","textChars":21,"textLines":1,"bbox":[775,207,240,22]}
+{"kind":"textbox","id":"sh/xovi14zu","slide":8,"text":"制热样本级分类 F1 更高","textPreview":"制热样本级分类 F1 更高","textChars":13,"textLines":1,"bbox":[775,243,330,22]}
+{"kind":"shape","id":"sh/cnm1szy9","slide":8,"bbox":[750,320,420,174]}
+{"kind":"textbox","id":"sh/bmd0zuho","slide":8,"text":"仍选择 PMV 作为控制主线","textPreview":"仍选择 PMV 作为控制主线","textChars":14,"textLines":1,"bbox":[775,342,320,22]}
+{"kind":"textbox","id":"sh/al4jq9g3","slide":8,"text":"• 温度枚举天然连续\n• 温度方向天然单调\n• 参数含义可解释\n• 无模型文件，部署更轻","textPreview":"• 温度枚举天然连续 | • 温度方向天然单调 | • 参数含义可解释 | • 无模型文件，部署更轻","textChars":44,"textLines":4,"bbox":[775,378,330,92]}
+{"kind":"notes","id":"nt/ghqi4c","slide":8,"text":""}
+{"kind":"slide","id":"sl/8gk5dd","slide":9,"title":"结论","textShapes":12}
+{"kind":"textbox","id":"sh/9szydkn6","slide":9,"text":"结论","textPreview":"结论","textChars":2,"textLines":1,"bbox":[70,42,500,22]}
+{"kind":"textbox","id":"sh/mp8z2p4f","slide":9,"text":"从“固定温度”升级为“按环境与模式生成温度指令”","textPreview":"从“固定温度”升级为“按环境与模式生成温度指令”","textChars":24,"textLines":1,"bbox":[70,71,1070,48]}
+{"kind":"shape","id":"sh/7qhgbu50","slide":9,"bbox":[70,128,1140,2]}
+{"kind":"textbox","id":"sh/wvqh8zmh","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,42,50,24]}
+{"kind":"textbox","id":"sh/hgjyh4n2","slide":9,"text":"基于校准 PMV 的空调温度控制","textPreview":"基于校准 PMV 的空调温度控制","textChars":16,"textLines":1,"bbox":[70,680,420,16]}
+{"kind":"shape","id":"sh/ut8z6p4b","slide":9,"bbox":[85,205,320,190]}
+{"kind":"textbox","id":"sh/vuhgfu5w","slide":9,"text":"看得懂","textPreview":"看得懂","textChars":3,"textLines":1,"bbox":[113,236,230,30]}
+{"kind":"textbox","id":"sh/4jahcjmt","slide":9,"text":"PMV / PPD 与控制原因\n均可解释","textPreview":"PMV / PPD 与控制原因 | 均可解释","textChars":20,"textLines":2,"bbox":[113,295,245,52]}
+{"kind":"shape","id":"sh/5kjil4ne","slide":9,"bbox":[455,205,320,190]}
+{"kind":"textbox","id":"sh/xcjmxw7q","slide":9,"text":"用得上","textPreview":"用得上","textChars":3,"textLines":1,"bbox":[483,236,230,30]}
+{"kind":"textbox","id":"sh/cbal4bq5","slide":9,"text":"一个服务调用输出\n保持或建议温度","textPreview":"一个服务调用输出 | 保持或建议温度","textChars":16,"textLines":2,"bbox":[483,295,245,52]}
+{"kind":"shape","id":"sh/ba14v6p0","slide":9,"bbox":[825,205,320,190]}
+{"kind":"textbox","id":"sh/a9s3218f","slide":9,"text":"验得了","textPreview":"验得了","textChars":3,"textLines":1,"bbox":[853,236,230,30]}
+{"kind":"textbox","id":"sh/l03m1g72","slide":9,"text":"本地网页与机器学习\n对照共同验证","textPreview":"本地网页与机器学习 | 对照共同验证","textChars":16,"textLines":2,"bbox":[853,295,245,52]}
+{"kind":"shape","id":"sh/kzul8bqh","slide":9,"bbox":[85,465,1060,100]}
+{"kind":"textbox","id":"sh/zyl4z6pw","slide":9,"text":"下一步：接入真实空调网关与传感器，设置最小调整间隔、死区和人工锁定保护，开展小范围试运行。","textPreview":"下一步：接入真实空调网关与传感器，设置最小调整间隔、死区和人工锁定保护，开展小范围试运行。","textChars":45,"textLines":1,"bbox":[120,497,980,34]}
+{"kind":"textbox","id":"sh/yds3618b","slide":9,"text":"交付物：校准参数 · Java 控制接口 · 本地可视化网站 · 机器学习性能对照","textPreview":"交付物：校准参数 · Java 控制接口 · 本地可视化网站 · 机器学习性能对照","textChars":41,"textLines":1,"bbox":[85,610,1060,24]}
+{"kind":"notes","id":"nt/8gk5dd","slide":9,"text":""}
