@@ -118,12 +118,18 @@ public final class ControlWebServer {
                 select("mode", "当前控制模式", request.mode().name(), new String[][]{{"COMFORT", "舒适"}, {"BALANCE", "平衡"}, {"ENERGY", "节能"}}),
                 select("decisionSource", "PMV 判断温度", request.decisionTemperatureSource().name(),
                         new String[][]{{"INDOOR_TEMPERATURE", "室内温度（默认）"}, {"AIR_CONDITIONER_SETPOINT", "空调设定温度"}}),
-                input("indoorTemperature", "当前室内温度", request.indoorAirTemperatureC(), "°C", 10, 40, 0.1),
-                input("humidity", "相对湿度", request.relativeHumidityPercent(), "%", 0, 100, 1),
-                input("airSpeed", "空气流速", request.airSpeedMps(), "m/s", 0, 1, 0.01),
-                input("setpoint", "当前空调设定温度", request.currentSetpointC(), "°C", 10, 40, 0.1),
-                input("minSetpoint", "最小设定温度", request.minimumSetpointC(), "°C", 10, 30, 0.5),
-                input("maxSetpoint", "最大设定温度", request.maximumSetpointC(), "°C", 16, 40, 0.5),
+                input("indoorTemperature", "当前室内温度", request.indoorAirTemperatureC(), "°C",
+                        new NumberRange(10, 40, 0.1)),
+                input("humidity", "相对湿度", request.relativeHumidityPercent(), "%",
+                        new NumberRange(0, 100, 1)),
+                input("airSpeed", "空气流速", request.airSpeedMps(), "m/s",
+                        new NumberRange(0, 1, 0.01)),
+                input("setpoint", "当前空调设定温度", request.currentSetpointC(), "°C",
+                        new NumberRange(10, 40, 0.1)),
+                input("minSetpoint", "最小设定温度", request.minimumSetpointC(), "°C",
+                        new NumberRange(10, 30, 0.5)),
+                input("maxSetpoint", "最大设定温度", request.maximumSetpointC(), "°C",
+                        new NumberRange(16, 40, 0.5)),
                 decisionClass, decisionTitle, adjustment, response.decisionReason(),
                 decisionSourceName(response.decisionTemperatureSource()),
                 response.decisionPmv().pmv(), response.decisionPmv().ppd(), response.decisionTemperatureC(),
@@ -151,10 +157,11 @@ public final class ControlWebServer {
         return cards.toString();
     }
 
-    private String input(String name, String label, double value, String unit, double min, double max, double step) {
+    private String input(String name, String label, double value, String unit, NumberRange range) {
         String displayedValue = Double.isFinite(value) ? Double.toString(value) : "";
         return "<label><span>" + label + "</span><div><input type=\"number\" name=\"" + name + "\" value=\""
-                + displayedValue + "\" min=\"" + min + "\" max=\"" + max + "\" step=\"" + step + "\"><em>" + unit + "</em></div></label>";
+                + displayedValue + "\" min=\"" + range.minimum() + "\" max=\"" + range.maximum()
+                + "\" step=\"" + range.step() + "\"><em>" + unit + "</em></div></label>";
     }
 
     private String select(String name, String label, String selected, String[][] options) {
@@ -242,6 +249,10 @@ public final class ControlWebServer {
 
     private double clamp(double value, double min, double max) {
         return Math.max(min, Math.min(max, value));
+    }
+
+    /** 数字输入控件允许的最小值、最大值和调整步长。 */
+    private record NumberRange(double minimum, double maximum, double step) {
     }
 
     private static final String CSS = """

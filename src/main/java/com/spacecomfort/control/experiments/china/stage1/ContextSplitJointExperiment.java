@@ -57,13 +57,13 @@ public final class ContextSplitJointExperiment {
             double[] pmvs = ChineseExperimentSupport.pmvValues(samples, parameters);
             Interval comfort = ChineseExperimentSupport.bestInterval(pmvs,
                     ChineseExperimentSupport.labels(samples, context, Mode.COMFORT, LabelScheme.OLD_OVERLAPPING),
-                    -3.0, 3.0, 0.8, null, null);
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 0.8, null, null));
             Interval balance = ChineseExperimentSupport.bestInterval(pmvs,
                     ChineseExperimentSupport.labels(samples, context, Mode.BALANCE, LabelScheme.OLD_OVERLAPPING),
-                    -3.0, 3.0, 1.2, null, null);
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 1.2, null, null));
             Interval energy = ChineseExperimentSupport.bestInterval(pmvs,
                     ChineseExperimentSupport.labels(samples, context, Mode.ENERGY, LabelScheme.OLD_OVERLAPPING),
-                    -3.0, 3.0, 1.5, null, null);
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 1.5, null, null));
             double score = 0.50 * comfort.metrics().f1() + 0.30 * balance.metrics().f1() + 0.20 * energy.metrics().f1();
             SearchResult candidate = new SearchResult(context, samples.size(), parameters, comfort, balance, energy, score);
             if (best == null || candidate.weightedF1 > best.weightedF1) {
@@ -90,9 +90,12 @@ public final class ContextSplitJointExperiment {
         SearchResult best = null;
         for (Parameters parameters : HistoricalCandidateGenerator.stageOne("cooling")) {
             double[] pmvs = ChineseExperimentSupport.pmvValues(samples, parameters);
-            Interval comfort = ChineseExperimentSupport.bestInterval(pmvs, comfortTarget, -3.0, 3.0, 0.8, null, null);
-            Interval balance = ChineseExperimentSupport.bestInterval(pmvs, balanceTarget, -3.0, 3.0, 1.2, null, null);
-            Interval energy = ChineseExperimentSupport.bestInterval(pmvs, energyTarget, -3.0, 3.0, 1.5, null, null);
+            Interval comfort = ChineseExperimentSupport.bestInterval(pmvs, comfortTarget,
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 0.8, null, null));
+            Interval balance = ChineseExperimentSupport.bestInterval(pmvs, balanceTarget,
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 1.2, null, null));
+            Interval energy = ChineseExperimentSupport.bestInterval(pmvs, energyTarget,
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 1.5, null, null));
             double score = 0.50 * comfort.metrics().f1() + 0.30 * balance.metrics().f1() + 0.20 * energy.metrics().f1();
             SearchResult candidate = new SearchResult("mixed", samples.size(), parameters, comfort, balance, energy, score);
             if (best == null || candidate.weightedF1 > best.weightedF1) {

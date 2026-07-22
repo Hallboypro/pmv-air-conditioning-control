@@ -1,6 +1,8 @@
 package com.spacecomfort.control.experiments.china.stage3;
 
 import com.spacecomfort.control.core.PmvCalculator;
+import com.spacecomfort.control.core.OccupantParameters;
+import com.spacecomfort.control.core.ThermalEnvironment;
 import com.spacecomfort.control.experiments.common.ClassificationMetrics;
 import com.spacecomfort.control.experiments.china.common.ChineseExperimentSupport.Parameters;
 import com.spacecomfort.control.experiments.china.common.HistoricalCandidateGenerator;
@@ -76,11 +78,16 @@ public final class FixedThresholdParameterSearch {
         boolean[] balancePredicted = new boolean[samples.size()];
         boolean[] energyActual = new boolean[samples.size()];
         boolean[] energyPredicted = new boolean[samples.size()];
+        OccupantParameters occupant = new OccupantParameters(met, clo);
         for (int index = 0; index < samples.size(); index++) {
             Sample sample = samples.get(index);
             double effectiveSpeed = clamp(sample.airSpeedMps * speedScale, 0.02, 0.80);
-            double pmv = CALCULATOR.calculate(sample.airTemperatureC, sample.airTemperatureC + trOffset,
-                    effectiveSpeed, sample.relativeHumidityPercent, met, clo).pmv();
+            ThermalEnvironment environment = new ThermalEnvironment(
+                    sample.airTemperatureC,
+                    sample.airTemperatureC + trOffset,
+                    effectiveSpeed,
+                    sample.relativeHumidityPercent);
+            double pmv = CALCULATOR.calculate(environment, occupant).pmv();
             comfortActual[index] = Math.abs(sample.tsv) <= 0.5;
             comfortPredicted[index] = Math.abs(pmv) <= 0.5;
             balanceActual[index] = Math.abs(sample.tsv) <= 1.0;

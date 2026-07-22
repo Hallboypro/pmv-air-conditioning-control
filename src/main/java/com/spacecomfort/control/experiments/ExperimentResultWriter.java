@@ -105,19 +105,25 @@ public final class ExperimentResultWriter {
                 .append(preparation.contextCounts().getOrDefault("heating", 0) - 10709).append(" |\n")
                 .append("| 自然通风工况 | 13,433 | ").append(preparation.contextCounts().getOrDefault("free", 0)).append(" | ")
                 .append(preparation.contextCounts().getOrDefault("free", 0) - 13433).append(" |\n\n")
-                .append("原始总行数与最终个人级样本数均应严格一致。筛选口径固定为：六项 PMV 输入与 TSV 完整、"
-                        + "原始 `hvac_mode` 明确为 AC 或 FR、数据集 PMV 位于 [-3, 3]，最后再识别制冷/制热/自然通风工况。"
-                        + "不使用季节或室外温度补齐缺失的 HVAC 标注。\n\n")
+                .append("""
+                        原始总行数与最终个人级样本数均应严格一致。筛选口径固定为：六项 PMV 输入与 TSV 完整、\
+                        原始 `hvac_mode` 明确为 AC 或 FR、数据集 PMV 位于 [-3, 3]，最后再识别制冷/制热/自然通风工况。\
+                        不使用季节或室外温度补齐缺失的 HVAC 标注。
+                        
+                        """)
                 .append("## 可严格核验的项目\n\n")
                 .append("- 中国数据整理的全部数量和工况分布写入 `02_chinese_data_preparation/counts.csv`。\n")
                 .append("- 每一阶段输出的参数、PMV 区间和 Precision/Recall/F1 写入各自 `metrics.csv`。\n")
                 .append("- ASHRAE 原始 PMV-TSV Pearson 相关性写入 `01_ashrae_db2_pre_experiment/metrics.csv`。\n\n")
                 .append("## 与历史报告的数值差异\n\n")
                 .append("历史最终阶段每个工况使用 4,502 组候选参数，得到制冷 `clo=0.35, met=1.3306, deltaTr=-0.9544, 风速系数=0.5767`，制热 `clo=0.90, met=1.3310, deltaTr=-0.9521, 风速系数=1.5954`。\n\n")
-                .append("本交付包已恢复历史候选数量、参数范围、clo 离散步长和手工候选口径：阶段三每个工况均搜索 4,502 组。"
-                        + "Java 与历史 Python 的伪随机数发生器实现不同，因此随机候选序列不承诺逐项相同。"
-                        + "因此应以“相同搜索空间、样本筛选、工况拆分、阶段约束和指标趋势可复现”为验收标准，再将参数末位差异定位到随机序列或数据边界。"
-                        + "阶段三 `weighted_score` 为 0.5 × 舒适 F1 + 0.3 × 平衡 F1 + 0.2 × 节能 F1，与历史综合 F1 口径一致。\n\n")
+                .append("""
+                        本交付包已恢复历史候选数量、参数范围、clo 离散步长和手工候选口径：阶段三每个工况均搜索 4,502 组。\
+                        Java 与历史 Python 的伪随机数发生器实现不同，因此随机候选序列不承诺逐项相同。\
+                        因此应以“相同搜索空间、样本筛选、工况拆分、阶段约束和指标趋势可复现”为验收标准，再将参数末位差异定位到随机序列或数据边界。\
+                        阶段三 `weighted_score` 为 0.5 × 舒适 F1 + 0.3 × 平衡 F1 + 0.2 × 节能 F1，与历史综合 F1 口径一致。
+                        
+                        """)
                 .append("| 本次阶段三工况 | 本次加权分数 | 本次参数 clo/met/deltaTr/风速系数 |\n|---|---:|---|\n");
         for (StageResult result : stage3) {
             markdown.append("| ").append(result.context()).append(" | ").append(format(result.weightedScore())).append(" | ")

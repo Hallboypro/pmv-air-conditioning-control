@@ -55,10 +55,11 @@ public final class NestedExclusiveJointExperiment {
             double[] pmvs = ChineseExperimentSupport.pmvValues(samples, parameters);
             Interval comfort = ChineseExperimentSupport.bestInterval(pmvs,
                     ChineseExperimentSupport.labels(samples, context, Mode.COMFORT, LabelScheme.NESTED_EXCLUSIVE),
-                    -3.0, 3.0, 0.8, null, null);
+                    new ChineseExperimentSupport.IntervalSearchSpec(-3.0, 3.0, 0.8, null, null));
             Interval balance = ChineseExperimentSupport.bestInterval(pmvs,
                     ChineseExperimentSupport.labels(samples, context, Mode.BALANCE, LabelScheme.NESTED_EXCLUSIVE),
-                    -3.0, 3.0, 1.2, comfort.low(), comfort.high());
+                    new ChineseExperimentSupport.IntervalSearchSpec(
+                            -3.0, 3.0, 1.2, comfort.low(), comfort.high()));
             Interval energy = energyInterval(pmvs, samples, context, balance);
             if (energy == null) {
                 continue;
@@ -88,15 +89,15 @@ public final class NestedExclusiveJointExperiment {
             if (minimum > 3.0) {
                 return null;
             }
-            return ChineseExperimentSupport.bestInterval(pmvs, target, minimum, 3.0,
-                    1.5, null, null);
+            return ChineseExperimentSupport.bestInterval(pmvs, target,
+                    new ChineseExperimentSupport.IntervalSearchSpec(minimum, 3.0, 1.5, null, null));
         }
         double maximum = Math.min(0.0, balance.low() - 0.1);
         if (maximum < -3.0) {
             return null;
         }
-        return ChineseExperimentSupport.bestInterval(pmvs, target, -3.0, maximum,
-                1.5, null, null);
+        return ChineseExperimentSupport.bestInterval(pmvs, target,
+                new ChineseExperimentSupport.IntervalSearchSpec(-3.0, maximum, 1.5, null, null));
     }
 
     /** 阶段二单一工况的最优参数、受约束区间和指标。 */

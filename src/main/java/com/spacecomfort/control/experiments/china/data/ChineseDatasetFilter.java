@@ -49,7 +49,7 @@ public final class ChineseDatasetFilter {
             row.put("thermal_context", context.name().toLowerCase());
             retained.add(row);
         }
-        List<String> headers = source.isEmpty() ? List.of() : new ArrayList<>(source.get(0).keySet());
+        List<String> headers = new ArrayList<>(source.isEmpty() ? List.of() : new ArrayList<>(source.get(0).keySet()));
         headers.add("thermal_context");
         SimpleCsv.write(Path.of(args[1]), headers, retained);
         System.out.printf("原始样本: %d，PMV 输入完整样本: %d，最终保留样本: %d%n", source.size(), complete, retained.size());

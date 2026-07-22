@@ -1,7 +1,9 @@
 package com.spacecomfort.control.deployment;
 
 import com.spacecomfort.control.core.PmvCalculator;
+import com.spacecomfort.control.core.OccupantParameters;
 import com.spacecomfort.control.core.PmvResult;
+import com.spacecomfort.control.core.ThermalEnvironment;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -106,13 +108,15 @@ public final class PmvTemperatureControlService {
     private PmvResult calculateAt(double temperatureC, ControlRequest request, TunedPmvParameters parameters) {
         double effectiveAirSpeed = clamp(request.resolvedAirSpeedMps() * parameters.airSpeedScale(),
                 MIN_EFFECTIVE_AIR_SPEED_MPS, MAX_EFFECTIVE_AIR_SPEED_MPS);
-        return calculator.calculate(
+        ThermalEnvironment environment = new ThermalEnvironment(
                 temperatureC,
                 temperatureC + parameters.radiantTemperatureOffsetC(),
                 effectiveAirSpeed,
-                request.resolvedRelativeHumidityPercent(),
+                request.resolvedRelativeHumidityPercent());
+        OccupantParameters occupant = new OccupantParameters(
                 parameters.metabolicRateMet(),
                 parameters.clothingClo());
+        return calculator.calculate(environment, occupant);
     }
 
     private double temperatureForTargetPmv(double targetPmv, ControlRequest request, TunedPmvParameters parameters) {

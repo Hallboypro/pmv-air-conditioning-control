@@ -14,35 +14,28 @@ public final class PmvCalculator {
     /**
      * 计算 PMV、PPD 与水蒸气分压。
      *
-     * @param airTemperatureC 空气温度，单位摄氏度
-     * @param meanRadiantTemperatureC 平均辐射温度，单位摄氏度
-     * @param airSpeedMps 人体局部空气流速，单位 m/s
-     * @param relativeHumidityPercent 相对湿度，单位百分比，内部截断至 0-100
-     * @param metabolicRateMet 代谢率，单位 met
-     * @param clothingInsulationClo 服装热阻，单位 clo
+     * @param environment 空气温度、辐射温度、风速和相对湿度
+     * @param occupant 代谢率和服装热阻
      * @return 计算得到的 PMV/PPD 结果
      */
-    public PmvResult calculate(
-            double airTemperatureC,
-            double meanRadiantTemperatureC,
-            double airSpeedMps,
-            double relativeHumidityPercent,
-            double metabolicRateMet,
-            double clothingInsulationClo) {
-        if (metabolicRateMet <= 0.0 || clothingInsulationClo < 0.0) {
+    public PmvResult calculate(ThermalEnvironment environment, OccupantParameters occupant) {
+        if (environment == null || occupant == null) {
+            throw new IllegalArgumentException("environment and occupant parameters are required");
+        }
+        if (occupant.metabolicRateMet() <= 0.0 || occupant.clothingInsulationClo() < 0.0) {
             throw new IllegalArgumentException("met must be positive and clo must not be negative");
         }
 
-        double ta = airTemperatureC;
-        double tr = meanRadiantTemperatureC;
-        double velocity = Math.max(0.0, airSpeedMps);
-        double metabolicHeat = metabolicRateMet * MET_TO_W_PER_M2;
+        double ta = environment.airTemperatureC();
+        double tr = environment.meanRadiantTemperatureC();
+        double velocity = Math.max(0.0, environment.airSpeedMps());
+        double metabolicHeat = occupant.metabolicRateMet() * MET_TO_W_PER_M2;
         double externalWork = 0.0; // 办公静坐外功可忽略。
         double mw = metabolicHeat - externalWork;
-        double icl = clothingInsulationClo * CLO_TO_M2_K_PER_W;
+        double icl = occupant.clothingInsulationClo() * CLO_TO_M2_K_PER_W;
         double fcl = clothingAreaFactor(icl);
-        double pa = waterVaporPressurePa(ta, relativeHumidityPercent);
-        double tcl = clothingSurfaceTemperature(ta, tr, velocity, mw, icl, fcl);
+        double pa = waterVaporPressurePa(ta, environment.relativeHumidityPercent());
+        double tcl = clothingSurfaceTemperature(environment, mw, icl, fcl);
         double hc = convectionCoefficient(ta, velocity, tcl);
 
         double thermalLoad = mw
@@ -74,7 +67,14 @@ public final class PmvCalculator {
         return icl <= 0.078 ? 1.0 + 1.29 * icl : 1.05 + 0.645 * icl;
     }
 
-    private double clothingSurfaceTemperature(double ta, double tr, double velocity, double mw, double icl, double fcl) {
+    private double clothingSurfaceTemperature(
+            ThermalEnvironment environment,
+            double mw,
+            double icl,
+            double fcl) {
+        double ta = environment.airTemperatureC();
+        double tr = environment.meanRadiantTemperatureC();
+        double velocity = Math.max(0.0, environment.airSpeedMps());
         if (icl <= 0.0) {
             return 35.7 - 0.028 * mw;
         }

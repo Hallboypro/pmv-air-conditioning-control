@@ -56,11 +56,14 @@ public final class ExperimentPipelineMain {
         System.out.println("[3/6] 运行阶段一：旧标签分工况联合优化");
         List<ExperimentResultWriter.StageResult> stage1 = stage1(prepared);
         ExperimentResultWriter.writeStage(results.resolve("03_stage1_context_split"), "阶段一：旧标签分工况联合优化", stage1,
-                "旧节能标签与舒适/平衡标签存在重叠。本阶段用于验证混合工况与分工况的差异，不作为部署参数来源。\n\n"
-                        + "### 历史搜索口径\n\n"
-                        + "制冷、制热、自然通风均为 3 个手工候选加 4,500 个随机候选，即每工况 4,503 组。"
-                        + "制冷 clo 为 0.30 到 0.90、制热为 0.60 到 1.50、自然通风为 0.40 到 1.20，离散步长均为 0.05 clo；"
-                        + "met_eff、delta_tr、air_speed_scale 的随机范围分别为 1.00 到 1.35、负 1 到正 1 摄氏度、0.50 到 1.60。");
+                """
+                        旧节能标签与舒适/平衡标签存在重叠。本阶段用于验证混合工况与分工况的差异，不作为部署参数来源。
+                        
+                        ### 历史搜索口径
+                        
+                        制冷、制热、自然通风均为 3 个手工候选加 4,500 个随机候选，即每工况 4,503 组。\
+                        制冷 clo 为 0.30 到 0.90、制热为 0.60 到 1.50、自然通风为 0.40 到 1.20，离散步长均为 0.05 clo；\
+                        met_eff、delta_tr、air_speed_scale 的随机范围分别为 1.00 到 1.35、负 1 到正 1 摄氏度、0.50 到 1.60。""");
 
         System.out.println("[4/6] 运行阶段二：嵌套/互斥联合优化");
         List<ExperimentResultWriter.StageResult> stage2 = stage2(prepared);
@@ -145,15 +148,19 @@ public final class ExperimentPipelineMain {
     }
 
     private static void writeResultReadme(Path results) throws Exception {
-        Files.writeString(results.resolve("README.md"), "# 重跑结果目录\n\n"
-                + "| 目录 | 内容 |\n|---|---|\n"
-                + "| `01_ashrae_db2_pre_experiment` | 全球数据集原始 PMV-TSV 预实验 |\n"
-                + "| `02_chinese_data_preparation` | 中国三份原始 CSV 的标准化筛选结果和工况分布 |\n"
-                + "| `03_stage1_context_split` | 旧标签下的混合/分工况联合搜索 |\n"
-                + "| `04_stage2_nested_exclusive` | 嵌套舒适/平衡、互斥节能的联合搜索 |\n"
-                + "| `05_stage3_fixed_threshold` | 最终固定经验阈值下的参数搜索 |\n"
-                + "| `06_reproducibility` | 与历史完整网格实验的复现范围和差异说明 |\n"
-                + "| `07_machine_learning_gradient_boosting` | Java Gradient Boosting 个人级模式分类重跑结果 |\n",
+        Files.writeString(results.resolve("README.md"), """
+                        # 重跑结果目录
+                        
+                        | 目录 | 内容 |
+                        |---|---|
+                        | `01_ashrae_db2_pre_experiment` | 全球数据集原始 PMV-TSV 预实验 |
+                        | `02_chinese_data_preparation` | 中国三份原始 CSV 的标准化筛选结果和工况分布 |
+                        | `03_stage1_context_split` | 旧标签下的混合/分工况联合搜索 |
+                        | `04_stage2_nested_exclusive` | 嵌套舒适/平衡、互斥节能的联合搜索 |
+                        | `05_stage3_fixed_threshold` | 最终固定经验阈值下的参数搜索 |
+                        | `06_reproducibility` | 与历史完整网格实验的复现范围和差异说明 |
+                        | `07_machine_learning_gradient_boosting` | Java Gradient Boosting 个人级模式分类重跑结果 |
+                        """,
                 java.nio.charset.StandardCharsets.UTF_8);
     }
 }

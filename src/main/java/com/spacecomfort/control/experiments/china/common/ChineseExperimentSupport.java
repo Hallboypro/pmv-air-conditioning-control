@@ -1,6 +1,8 @@
 package com.spacecomfort.control.experiments.china.common;
 
 import com.spacecomfort.control.core.PmvCalculator;
+import com.spacecomfort.control.core.OccupantParameters;
+import com.spacecomfort.control.core.ThermalEnvironment;
 import com.spacecomfort.control.experiments.common.ClassificationMetrics;
 import com.spacecomfort.control.experiments.common.SimpleCsv;
 
@@ -54,11 +56,16 @@ public final class ChineseExperimentSupport {
      */
     public static double[] pmvValues(List<Sample> samples, Parameters parameters) {
         double[] values = new double[samples.size()];
+        OccupantParameters occupant = new OccupantParameters(parameters.met, parameters.clo);
         for (int index = 0; index < samples.size(); index++) {
             Sample sample = samples.get(index);
             double effectiveSpeed = clamp(sample.airSpeedMps * parameters.airSpeedScale, 0.02, 0.80);
-            values[index] = CALCULATOR.calculate(sample.airTemperatureC, sample.airTemperatureC + parameters.deltaTrC,
-                    effectiveSpeed, sample.relativeHumidityPercent, parameters.met, parameters.clo).pmv();
+            ThermalEnvironment environment = new ThermalEnvironment(
+                    sample.airTemperatureC,
+                    sample.airTemperatureC + parameters.deltaTrC,
+                    effectiveSpeed,
+                    sample.relativeHumidityPercent);
+            values[index] = CALCULATOR.calculate(environment, occupant).pmv();
         }
         return values;
     }
@@ -68,15 +75,15 @@ public final class ChineseExperimentSupport {
      *
      * @param pmvs 已计算的 PMV
      * @param target 是否属于该模式真实 TSV 标签
-     * @param minimum 下界最小搜索值
-     * @param maximum 上界最大搜索值
-     * @param maxWidth 最大允许区间宽度
-     * @param mustContainLow 若不为 null，候选区间必须覆盖该下界
-     * @param mustContainHigh 若不为 null，候选区间必须覆盖该上界
+     * @param spec 搜索边界、最大宽度和必须包含的区间约束
      * @return 满足约束且 F1 最高的区间及指标
      */
-    public static Interval bestInterval(double[] pmvs, boolean[] target, double minimum, double maximum,
-                                        double maxWidth, Double mustContainLow, Double mustContainHigh) {
+    public static Interval bestInterval(double[] pmvs, boolean[] target, IntervalSearchSpec spec) {
+        double minimum = spec.minimum();
+        double maximum = spec.maximum();
+        double maxWidth = spec.maxWidth();
+        Double mustContainLow = spec.mustContainLow();
+        Double mustContainHigh = spec.mustContainHigh();
         if (pmvs.length != target.length || minimum > maximum) {
             throw new IllegalArgumentException("PMV、标签长度不一致或区间搜索边界无效");
         }
@@ -214,5 +221,22 @@ public final class ChineseExperimentSupport {
 
     /** PMV 区间及其分类指标。 */
     public record Interval(double low, double high, ClassificationMetrics metrics) {
+    }
+
+    /**
+     * PMV 区间搜索的范围与结构约束。
+     *
+     * @param minimum 下界最小搜索值
+     * @param maximum 上界最大搜索值
+     * @param maxWidth 最大允许区间宽度
+     * @param mustContainLow 若不为 null，候选区间必须覆盖该下界
+     * @param mustContainHigh 若不为 null，候选区间必须覆盖该上界
+     */
+    public record IntervalSearchSpec(
+            double minimum,
+            double maximum,
+            double maxWidth,
+            Double mustContainLow,
+            Double mustContainHigh) {
     }
 }

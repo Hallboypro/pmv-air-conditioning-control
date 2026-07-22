@@ -46,11 +46,10 @@ public final class GradientBoostingModeExperiment {
     /**
      * 执行完整训练并写入逐模式指标、加权综合指标和说明文档。
      *
-     * @param dataPath 中国个人级最终数据集
+     * @param dataPath        中国个人级最终数据集
      * @param outputDirectory 第五模块的结果目录
-     * @return 各工况、模型、模式的评估结果
      */
-    public static List<Result> run(Path dataPath, Path outputDirectory) throws Exception {
+    public static void run(Path dataPath, Path outputDirectory) throws Exception {
         List<Sample> all = load(dataPath);
         List<Result> results = new ArrayList<>();
         for (String context : CONTEXTS) {
@@ -68,7 +67,6 @@ public final class GradientBoostingModeExperiment {
             }
         }
         write(outputDirectory, results);
-        return results;
     }
 
     /** 从标准化个人级 CSV 中读取五项模型输入与 TSV。 */
@@ -198,8 +196,11 @@ public final class GradientBoostingModeExperiment {
         text.append("\n## 加权综合 F1\n\n| 工况 | 模型 | 加权 F1 |\n|---|---|---:|\n");
         for (Map<String, String> item : overall) text.append("| ").append(item.get("context")).append(" | ")
                 .append(item.get("model")).append(" | ").append(item.get("weighted_f1")).append(" |\n");
-        text.append("\n该实现使用 Java 标准库自实现的直方图切分梯度提升树；与历史 scikit-learn 的树分裂和随机切分实现不同，"
-                + "因此不承诺逐位相同，而以特征、标签、工况、模型规模和性能趋势复现为准。\n");
+        text.append("""
+                
+                该实现使用 Java 标准库自实现的直方图切分梯度提升树；与历史 scikit-learn 的树分裂和随机切分实现不同，\
+                因此不承诺逐位相同，而以特征、标签、工况、模型规模和性能趋势复现为准。
+                """);
         return text.toString();
     }
 
