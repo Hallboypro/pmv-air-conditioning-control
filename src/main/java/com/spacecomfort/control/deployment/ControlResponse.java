@@ -10,6 +10,7 @@ import java.util.List;
  * @param context 已评估的空调冷热方向
  * @param mode 已评估的运行模式
  * @param parameters 本次计算使用的校准参数
+ * @param sensorInputStatus 本次实际采用的湿度、风速及默认值回退状态
  * @param currentIndoorPmv 实测室内温度对应的 PMV/PPD
  * @param currentSetpointPmv 当前空调设定温度对应的 PMV/PPD
  * @param decisionTemperatureSource 本次实际采用的判定温度来源
@@ -25,6 +26,7 @@ public record ControlResponse(
         HvacContext context,
         ControlMode mode,
         TunedPmvParameters parameters,
+        SensorInputStatus sensorInputStatus,
         PmvResult currentIndoorPmv,
         PmvResult currentSetpointPmv,
         PmvDecisionTemperatureSource decisionTemperatureSource,

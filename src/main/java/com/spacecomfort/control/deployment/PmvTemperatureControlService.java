@@ -44,6 +44,11 @@ public final class PmvTemperatureControlService {
     public ControlResponse evaluate(ControlRequest request) {
         request.validate();
         TunedPmvParameters parameters = TunedPmvParameters.forContext(request.context());
+        SensorInputStatus sensorStatus = new SensorInputStatus(
+                request.resolvedRelativeHumidityPercent(),
+                request.resolvedAirSpeedMps(),
+                request.usesDefaultRelativeHumidity(),
+                request.usesDefaultAirSpeed());
         PmvResult indoorPmv = calculateAt(request.indoorAirTemperatureC(), request, parameters);
         PmvResult setpointPmv = calculateAt(request.currentSetpointC(), request, parameters);
         double decisionTemperature = switch (request.decisionTemperatureSource()) {
@@ -64,8 +69,11 @@ public final class PmvTemperatureControlService {
         String reason = shouldAdjust
                 ? sourceName + "的 PMV 不在" + modeName(request.mode()) + "模式区间内，建议将空调设定为目标温度。"
                 : sourceName + "的 PMV 已在" + modeName(request.mode()) + "模式区间内，保持当前空调设定。";
+        if (sensorStatus.usedAnyDefault()) {
+            reason += sensorStatus.fallbackDescription();
+        }
         return new ControlResponse(
-                request.context(), request.mode(), parameters, indoorPmv, setpointPmv,
+                request.context(), request.mode(), parameters, sensorStatus, indoorPmv, setpointPmv,
                 request.decisionTemperatureSource(), decisionTemperature, decisionPmv, activeRange,
                 ranges, shouldAdjust, activeRange.targetTemperatureC(), reason);
     }
@@ -96,13 +104,13 @@ public final class PmvTemperatureControlService {
     }
 
     private PmvResult calculateAt(double temperatureC, ControlRequest request, TunedPmvParameters parameters) {
-        double effectiveAirSpeed = clamp(request.airSpeedMps() * parameters.airSpeedScale(),
+        double effectiveAirSpeed = clamp(request.resolvedAirSpeedMps() * parameters.airSpeedScale(),
                 MIN_EFFECTIVE_AIR_SPEED_MPS, MAX_EFFECTIVE_AIR_SPEED_MPS);
         return calculator.calculate(
                 temperatureC,
                 temperatureC + parameters.radiantTemperatureOffsetC(),
                 effectiveAirSpeed,
-                request.relativeHumidityPercent(),
+                request.resolvedRelativeHumidityPercent(),
                 parameters.metabolicRateMet(),
                 parameters.clothingClo());
     }

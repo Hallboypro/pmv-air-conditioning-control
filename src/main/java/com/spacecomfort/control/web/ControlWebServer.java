@@ -69,8 +69,8 @@ public final class ControlWebServer {
                 enumValue(values, "mode", ControlMode.COMFORT),
                 enumValue(values, "decisionSource", PmvDecisionTemperatureSource.INDOOR_TEMPERATURE),
                 number(values, "indoorTemperature", 26.0),
-                number(values, "humidity", 50.0),
-                number(values, "airSpeed", 0.10),
+                sensorNumber(values, "humidity"),
+                sensorNumber(values, "airSpeed"),
                 number(values, "setpoint", 27.0),
                 number(values, "minSetpoint", 16.0),
                 number(values, "maxSetpoint", 32.0));
@@ -92,7 +92,7 @@ public final class ControlWebServer {
                 <title>PMV 空调温度控制台</title><style>%s</style></head><body>
                 <main><aside><p class="eyebrow">PMV CONTROL</p><h1>空调温度控制台</h1>
                 <p class="muted">基于制冷/制热工况校准参数、固定经验 PMV 区间与实时湿度、风速的本地控制界面。</p>
-                %s
+                %s%s
                 <form method="get"><section><h2>控制状态</h2>%s%s%s</section>
                 <section><h2>实时输入</h2>%s%s%s%s</section>
                 <section><h2>设备边界</h2>%s%s</section><button type="submit">重新计算</button></form></aside>
@@ -111,6 +111,9 @@ public final class ControlWebServer {
                 """.formatted(
                 CSS,
                 error == null ? "" : "<div class=\"error\">输入未被接受：" + escape(error) + "</div>",
+                response.sensorInputStatus().usedAnyDefault()
+                        ? "<div class=\"fallback\">" + escape(response.sensorInputStatus().fallbackDescription()) + "</div>"
+                        : "",
                 select("context", "空调工况", request.context().name(), new String[][]{{"COOLING", "制冷"}, {"HEATING", "制热"}}),
                 select("mode", "当前控制模式", request.mode().name(), new String[][]{{"COMFORT", "舒适"}, {"BALANCE", "平衡"}, {"ENERGY", "节能"}}),
                 select("decisionSource", "PMV 判断温度", request.decisionTemperatureSource().name(),
@@ -127,8 +130,9 @@ public final class ControlWebServer {
                 response.currentIndoorPmv().pmv(), response.currentIndoorPmv().ppd(),
                 response.currentSetpointPmv().pmv(), response.currentSetpointPmv().ppd(),
                 response.parameters().clothingClo(), response.parameters().metabolicRateMet(),
-                clamp(request.airSpeedMps() * response.parameters().airSpeedScale(), 0.02, 0.80),
-                ranges(response), contextName(request.context()), request.relativeHumidityPercent(), request.airSpeedMps(),
+                clamp(response.sensorInputStatus().airSpeedMps() * response.parameters().airSpeedScale(), 0.02, 0.80),
+                ranges(response), contextName(request.context()), response.sensorInputStatus().relativeHumidityPercent(),
+                response.sensorInputStatus().airSpeedMps(),
                 decisionSourceName(response.decisionTemperatureSource()), response.decisionTemperatureC(),
                 response.decisionPmv().pmv(), modeName(request.mode()), response.decisionReason());
     }
@@ -148,8 +152,9 @@ public final class ControlWebServer {
     }
 
     private String input(String name, String label, double value, String unit, double min, double max, double step) {
+        String displayedValue = Double.isFinite(value) ? Double.toString(value) : "";
         return "<label><span>" + label + "</span><div><input type=\"number\" name=\"" + name + "\" value=\""
-                + value + "\" min=\"" + min + "\" max=\"" + max + "\" step=\"" + step + "\"><em>" + unit + "</em></div></label>";
+                + displayedValue + "\" min=\"" + min + "\" max=\"" + max + "\" step=\"" + step + "\"><em>" + unit + "</em></div></label>";
     }
 
     private String select(String name, String label, String selected, String[][] options) {
@@ -190,6 +195,16 @@ public final class ControlWebServer {
             return Double.parseDouble(values.getOrDefault(key, Double.toString(fallback)));
         } catch (NumberFormatException ignored) {
             return fallback;
+        }
+    }
+
+    /** 将缺失或无法解析的传感器读数标记为 NaN，交给统一控制服务执行默认值回退。 */
+    private double sensorNumber(Map<String, String> values, String key) {
+        try {
+            String value = values.get(key);
+            return value == null || value.isBlank() ? Double.NaN : Double.parseDouble(value);
+        } catch (NumberFormatException ignored) {
+            return Double.NaN;
         }
     }
 
@@ -235,7 +250,7 @@ public final class ControlWebServer {
             h1{font-size:26px;line-height:1.2;margin:0 0 10px}h2{font-size:18px;margin:0 0 14px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#3b7668;margin:0 0 8px}.muted,small{color:#61706b}.content{padding:28px;max-width:1180px;margin:auto;width:100%}
             section{margin:0 0 16px}aside section{border-top:1px solid #e2e9e5;padding-top:16px;margin-top:18px}.decision,.panel,article{background:#fff;border:1px solid #dce6e0;border-radius:8px}.decision{padding:20px 22px}.decision h2{font-size:26px;margin:0}.decision p{font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px}.decision span{display:block;color:#52645d;margin-top:8px}.adjust{border-left:5px solid #d7802f}.keep{border-left:5px solid #31826b}
             .metrics,.ranges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.metrics article,.range{padding:16px}.metrics p,.range p{margin:0 0 8px;color:#607069}.metrics strong{font-size:29px;display:block}.metrics small,.range small{display:block;margin-top:4px}.panel{padding:20px;margin-top:16px}.ranges{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}.range.active{border:2px solid #31826b;background:#f1f8f4}.range strong{font-size:21px;display:block}
-            label{display:block;margin:11px 0}label span{display:block;font-weight:600;margin-bottom:5px}input,select{width:100%;border:1px solid #b8c7be;border-radius:5px;padding:8px 9px;font:inherit;background:#fff}label div{display:flex;align-items:center;gap:7px}label div input{flex:1}em{font-style:normal;color:#67766f;min-width:32px}button{width:100%;border:0;border-radius:5px;background:#216c5c;color:#fff;font-weight:700;padding:11px;font:inherit;cursor:pointer}.error{background:#fff0eb;color:#9a3f24;padding:10px;border-radius:5px;margin-top:14px}ol{margin:0;padding-left:20px}li{padding:6px 0}
+            label{display:block;margin:11px 0}label span{display:block;font-weight:600;margin-bottom:5px}input,select{width:100%;border:1px solid #b8c7be;border-radius:5px;padding:8px 9px;font:inherit;background:#fff}label div{display:flex;align-items:center;gap:7px}label div input{flex:1}em{font-style:normal;color:#67766f;min-width:32px}button{width:100%;border:0;border-radius:5px;background:#216c5c;color:#fff;font-weight:700;padding:11px;font:inherit;cursor:pointer}.error,.fallback{padding:10px;border-radius:5px;margin-top:14px}.error{background:#fff0eb;color:#9a3f24}.fallback{background:#fff6dc;color:#765514}ol{margin:0;padding-left:20px}li{padding:6px 0}
             @media(max-width:840px){main{display:block}aside{height:auto;position:relative;border-right:0}.content{padding:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ranges{grid-template-columns:1fr}}
             """;
 }

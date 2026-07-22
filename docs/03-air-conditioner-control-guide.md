@@ -134,8 +134,12 @@ PPD = 100 - 95 × exp(-0.03353 × PMV^4 - 0.2179 × PMV^2)
 ```mermaid
 flowchart TD
     A["开始一次温度控制周期"] --> B["读取室内传感器<br/>室内温度 Ta、相对湿度 RH、空气流速 v"]
-    B --> C["从空调设置读取工况"]
-    C --> D{"当前为制冷还是制热"}
+    B --> B1{"湿度与风速读数是否有效"}
+    B1 -->|是| C["使用传感器实测值"]
+    B1 -->|否| C1["缺失项使用默认值<br/>RH 50%，风速 0.10 m/s<br/>并记录降级状态"]
+    C --> C2["从空调设置读取工况"]
+    C1 --> C2
+    C2 --> D{"当前为制冷还是制热"}
     D -->|制冷| E1["加载制冷 PMV 参数<br/>和制冷模式阈值"]
     D -->|制热| E2["加载制热 PMV 参数<br/>和制热模式阈值"]
     E1 --> F["从控制系统读取当前模式<br/>舒适、平衡或节能"]
@@ -170,7 +174,14 @@ flowchart TD
 | 空调工况 | 空调控制系统 | 选择制冷或制热 PMV 参数及节能方向 |
 | 当前控制模式 | 上层策略/控制系统 | 选择舒适、平衡或节能模式 |
 
-建议在传感器读数通过有效性校验后执行计算：湿度缺失或空气流速异常时，不执行自动调温，保留当前设定并记录异常原因。
+湿度与风速采用可降级策略：读数有效时使用实测值；读取不到、返回非数值或超出物理范围时，分别使用 `RH=50%`、`v=0.10 m/s` 继续完成本周期计算，同时在响应和日志中记录默认值回退状态。该策略用于避免单个环境传感器短时故障导致控制链路完全中断，不代表可以长期忽略传感器故障。
+
+| 传感器输入 | 有效条件 | 无效时默认值 |
+|---|---|---:|
+| 相对湿度 | 有限数值且位于 `0%–100%` | `50%` |
+| 空气流速 | 有限数值且不小于 `0 m/s` | `0.10 m/s` |
+
+室内温度、空调设定温度及设备上下限仍是不可缺失输入；这些输入无效时控制器会拒绝本次请求，而不会静默使用默认值。
 
 ### 步骤 2：确定制冷或制热工况
 
@@ -305,6 +316,12 @@ airConditioner.setSetpoint(Tcommand)
   "decisionTemperatureCelsius": 26.0,
   "decisionPmv": 0.26,
   "decisionPpdPercent": 6.4,
+  "sensorInputStatus": {
+    "relativeHumidityPercent": 50.0,
+    "airSpeedMps": 0.10,
+    "relativeHumidityDefaulted": false,
+    "airSpeedDefaulted": false
+  },
   "modePmvInterval": [-0.5, 0.5],
   "modeTemperatureRangesCelsius": [[23.6, 26.7]],
   "targetPmv": 0.0,
@@ -357,8 +374,8 @@ new ControlRequest(
     PmvDecisionTemperatureSource decisionTemperatureSource,
                                      // PMV 判断温度来源；推荐并默认使用室内温度
     double indoorAirTemperatureC,    // 当前实测室温
-    double relativeHumidityPercent,  // 当前相对湿度，范围 0-100
-    double airSpeedMps,              // 当前空气流速，单位 m/s
+    double relativeHumidityPercent,  // 当前相对湿度；读取失败时传 Double.NaN
+    double airSpeedMps,              // 当前空气流速；读取失败时传 Double.NaN
     double currentSetpointC,         // 当前空调设定温度
     double minimumSetpointC,         // 设备允许下限
     double maximumSetpointC          // 设备允许上限
@@ -366,6 +383,8 @@ new ControlRequest(
 ```
 
 若不传 `decisionTemperatureSource`，可继续使用原八参数构造方法；它会自动填入 `INDOOR_TEMPERATURE`。需要切换为空调设定温度判断时，使用上述九参数构造方法并传入 `AIR_CONDITIONER_SETPOINT`。
+
+传感器网关读取不到湿度或风速时，应将对应参数传为 `Double.NaN`。控制器也会把无穷值、`RH<0`、`RH>100` 和负风速识别为无效读数。随后由统一服务分别回退到 `ControlRequest.DEFAULT_RELATIVE_HUMIDITY_PERCENT`（`50%`）和 `ControlRequest.DEFAULT_AIR_SPEED_MPS`（`0.10 m/s`），调用方不需要在多个入口重复编写默认逻辑。
 
 `ControlResponse` 是一次控制周期的完整输出。它不只返回“是否调温”，还返回本次计算的热舒适状态、三个模式的温度段和可审计的决策依据。字段可按下面五类使用。
 
@@ -377,6 +396,7 @@ new ControlRequest(
 | 判定依据 | `decisionTemperatureSource` | 本次实际采用的判定温度来源。 | 用于确认配置是否按预期生效。 |
 | 判定依据 | `decisionTemperatureC` | 本次代入 PMV 模型并决定是否调温的温度，单位为摄氏度。 | 作为控制审计中的关键输入。 |
 | 判定依据 | `decisionPmv` | 判定温度对应的 `PmvResult`。 | 其中 `pmv` 是 `shouldAdjust` 的直接判断依据，`ppd` 用于解释热不满意风险。 |
+| 传感器降级 | `sensorInputStatus` | 返回实际参与计算的 `relativeHumidityPercent`、`airSpeedMps`，以及两个读数各自的 `...Defaulted` 标志。 | 计算和审计均以这里的实际采用值为准；任一标志为 `true` 时记录传感器告警，并安排检修。 |
 | 当前热状态 | `currentSetpointPmv` | 当前**空调设定温度**对应的 `PmvResult`。 | 始终返回；选择 `AIR_CONDITIONER_SETPOINT` 时与 `decisionPmv` 相同，否则用于对照诊断。 |
 | 当前热状态 | `currentIndoorPmv` | 当前**实测室温**对应的 `PmvResult`。 | 始终返回；默认选择 `INDOOR_TEMPERATURE` 时与 `decisionPmv` 相同。 |
 | 当前模式范围 | `activeModeRange` | 当前请求模式的 `ModeRange`，包含 PMV 下/上限、可用温度下/上限、目标 PMV、目标温度。 | 页面主展示对象；`targetTemperatureC()` 与 `recommendedSetpointC` 相同，可解释“为什么建议调到该温度”。 |
@@ -412,13 +432,16 @@ import com.spacecomfort.control.deployment.PmvTemperatureControlService;
 
 PmvTemperatureControlService service = new PmvTemperatureControlService();
 
+double humidity = humiditySensor.read().orElse(Double.NaN);
+double airSpeed = airSpeedSensor.read().orElse(Double.NaN);
+
 ControlRequest request = new ControlRequest(
         HvacContext.COOLING,
         ControlMode.COMFORT,
         PmvDecisionTemperatureSource.INDOOR_TEMPERATURE, // 默认推荐：按室温判断
         26.0,  // 当前实测室温
-        50.0,  // RH
-        0.10,  // 风速 m/s
+        humidity, // RH；读取失败时由控制器回退到 50%
+        airSpeed, // 风速；读取失败时由控制器回退到 0.10 m/s
         27.0,  // 当前空调设定温度
         16.0,  // 设备最小设定温度
         32.0); // 设备最大设定温度
@@ -427,6 +450,11 @@ ControlResponse response = service.evaluate(request);
 
 if (response.shouldAdjust()) {
     airConditionerGateway.setSetpoint(response.recommendedSetpointC());
+}
+
+SensorInputStatus sensorStatus = response.sensorInputStatus();
+if (sensorStatus.usedAnyDefault()) {
+    sensorAlarmGateway.report(sensorStatus.fallbackDescription());
 }
 
 // 记录 response.decisionPmv()、response.activeModeRange() 与 response.decisionReason()
